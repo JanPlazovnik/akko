@@ -1,10 +1,26 @@
 import dgram from 'node:dgram';
 
-const TRACKERS: [host: string, port: number][] = [
-    ['tracker.opentrackr.org', 1337],
-    ['open.stealth.si', 80],
-    ['tracker.torrent.eu.org', 451],
+// Added to every public torrent, since some sources hand out a bare info hash with no trackers
+export const DEFAULT_TRACKERS = [
+    'udp://tracker.opentrackr.org:1337/announce',
+    'udp://open.stealth.si:80/announce',
+    'udp://tracker.torrent.eu.org:451/announce',
+    'udp://exodus.desync.com:6969/announce',
+    'http://nyaa.tracker.wf:7777/announce',
 ];
+
+// webtorrent's own list leaves the DHT stuck at a node or two; the libtorrent router answers
+export const DHT_BOOTSTRAP = [
+    'dht.libtorrent.org:25401',
+    'router.bittorrent.com:6881',
+    'router.utorrent.com:6881',
+    'dht.transmissionbt.com:6881',
+];
+
+const UDP_TRACKERS = DEFAULT_TRACKERS.filter((url) => url.startsWith('udp:')).map((url) => {
+    const { hostname, port } = new URL(url);
+    return [hostname, Number(port)] as const;
+});
 const PROTOCOL_ID = 0x41727101980n;
 const TRACKER_TIMEOUT_MS = 5000;
 
@@ -40,6 +56,6 @@ function probeTracker(host: string, port: number): Promise<boolean> {
 }
 
 export async function probeTrackers(): Promise<{ reached: number; total: number }> {
-    const results = await Promise.all(TRACKERS.map(([host, port]) => probeTracker(host, port)));
-    return { reached: results.filter(Boolean).length, total: TRACKERS.length };
+    const results = await Promise.all(UDP_TRACKERS.map(([host, port]) => probeTracker(host, port)));
+    return { reached: results.filter(Boolean).length, total: UDP_TRACKERS.length };
 }

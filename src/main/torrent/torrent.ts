@@ -15,7 +15,7 @@ import { SubtitleSession } from '../subtitles/session';
 import { dbGetSettings } from '../db';
 import { defaultDownloadPath } from '../paths';
 import { createLogger } from '../logger';
-import { probeTrackers } from './network';
+import { DEFAULT_TRACKERS, DHT_BOOTSTRAP, probeTrackers } from './network';
 import { guardUtpConnect } from './utp';
 import type { EpisodeNumbers } from '../../shared/anizip/types';
 import { describeEpisode } from '../../shared/media/types';
@@ -53,7 +53,10 @@ export function initClient(): Promise<void> {
     clientReady ??= (async () => {
         await guardUtpConnect();
         const { default: WebTorrent } = await import('webtorrent');
-        client = new WebTorrent();
+        client = new WebTorrent({
+            dht: { bootstrap: DHT_BOOTSTRAP },
+            tracker: { announce: DEFAULT_TRACKERS },
+        });
         applyTorrentSettings(dbGetSettings());
         const torrentServer = client.createServer({
             hostname: '127.0.0.1',
