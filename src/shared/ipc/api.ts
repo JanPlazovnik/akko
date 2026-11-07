@@ -135,6 +135,61 @@ export type StreamStats = {
     size: number;
 };
 
+export type PeerFlag = 'utp' | 'incoming' | 'encrypted' | 'seeder';
+
+export type PeerDetails = {
+    address: string;
+    client: string;
+    progress: number;
+    downloadSpeed: number;
+    uploadSpeed: number;
+    downloaded: number;
+    uploaded: number;
+    flags: PeerFlag[];
+};
+
+export type TorrentFileDetails = {
+    path: string;
+    size: number;
+    progress: number;
+    selected: boolean;
+    streams: number;
+};
+
+export type TrackerDetails = {
+    url: string;
+    seeders: number | null;
+    leechers: number | null;
+    lastAnnounce: number | null;
+};
+
+export type TorrentDetails = {
+    infoHash: string;
+    name: string;
+    size: number;
+    progress: number;
+    downloaded: number;
+    uploaded: number;
+    downloadSpeed: number;
+    uploadSpeed: number;
+    pieceCount: number;
+    pieceSize: number;
+    startedAt: number;
+    video: { path: string; size: number; progress: number; downloaded: number };
+    protocols: {
+        dht: boolean;
+        lsd: boolean;
+        pex: boolean;
+        utp: boolean;
+        portMapping: boolean;
+        incoming: boolean;
+        keepFiles: boolean;
+    };
+    files: TorrentFileDetails[];
+    peers: PeerDetails[];
+    trackers: TrackerDetails[];
+};
+
 // single: the torrent has one video. fallback: none matched the episode, so the largest was used.
 export type FileMatch = 'single' | 'episode' | 'fallback';
 
@@ -163,6 +218,7 @@ export type AppApi = {
     startStream: (magnet: string, episode?: EpisodeNumbers) => Promise<StreamStartResult>;
     stopStream: (torrentId: string | null) => Promise<void>;
     checkNetwork: () => Promise<NetworkCheck>;
+    torrentDetails: () => Promise<TorrentDetails | null>;
     on: <K extends keyof RendererEventMap>(
         channel: K,
         listener: RendererEventListener<K>

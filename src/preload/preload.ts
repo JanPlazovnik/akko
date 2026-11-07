@@ -8,6 +8,7 @@ const api: AppApi = {
         ipcRenderer.invoke('stream:start', magnet, episode),
     stopStream: (torrentId: string | null) => ipcRenderer.invoke('stream:stop', torrentId),
     checkNetwork: () => ipcRenderer.invoke('stream:check-network'),
+    torrentDetails: () => ipcRenderer.invoke('stream:details'),
     on: (channel, listener) => {
         const handler = (_event: IpcRendererEvent, ...args: RendererEventMap[typeof channel]) =>
             listener(...args);

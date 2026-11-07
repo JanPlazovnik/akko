@@ -26,7 +26,85 @@
     "nav": {
         "home": "Home",
         "library": "Library",
-        "playground": "Playground"
+        "playground": "Playground",
+        "torrent": "Torrent"
+    },
+    "torrent": {
+        "title": "Torrent",
+        "sections": {
+            "overview": "Overview",
+            "files": "Files",
+            "peers": "Peers",
+            "trackers": "Trackers"
+        },
+        "idle": "Nothing is streaming",
+        "idleDescription": "Start an episode and its torrent shows up here while it plays.",
+        "copyHash": "Copy info hash",
+        "streaming": "Streaming",
+        "ofSize": "{downloaded} of {size}",
+        "down": "Download",
+        "up": "Upload",
+        "peerCount": "Peers",
+        "elapsed": "Elapsed",
+        "downloaded": "Downloaded",
+        "uploaded": "Uploaded",
+        "torrentSize": "Torrent size",
+        "torrentProgress": "Whole torrent",
+        "pieces": "Pieces",
+        "piecesValue": "{count} × {size}",
+        "connection": "Connection",
+        "protocols": {
+            "dht": "DHT",
+            "dhtDescription": "Finds peers without a tracker",
+            "lsd": "Local discovery",
+            "lsdDescription": "Finds peers on your network",
+            "pex": "Peer exchange",
+            "pexDescription": "Peers share who else they know",
+            "utp": "uTP",
+            "utpDescription": "Lighter connections that yield to other traffic",
+            "portMapping": "Port mapping",
+            "portMappingDescription": "Asks the router to forward a port (UPnP, NAT-PMP)",
+            "incoming": "Incoming peers",
+            "incomingDescription": "Other peers can connect to you",
+            "keepFiles": "Keep files",
+            "keepFilesDescription": "Downloads stay on disk after you stop"
+        },
+        "filesDescription": "Only the episode you're watching downloads. The rest of the torrent stays untouched.",
+        "filterFiles": "Filter files",
+        "fileCount": "{shown} of {total} files",
+        "peersDescription": "Peers you're connected to, fastest first.",
+        "noPeers": "No peers connected yet",
+        "trackersDescription": "Swarm counts as each tracker last reported them.",
+        "noTrackers": "This torrent has no trackers, so peers come from DHT and peer exchange.",
+        "waiting": "Waiting",
+        "columns": {
+            "name": "Name",
+            "size": "Size",
+            "progress": "Progress",
+            "address": "Address",
+            "client": "Client",
+            "down": "Down",
+            "up": "Up",
+            "received": "Received",
+            "sent": "Sent",
+            "flags": "Flags",
+            "tracker": "Tracker",
+            "seeders": "Seeders",
+            "leechers": "Leechers",
+            "announced": "Last reply"
+        },
+        "flags": {
+            "utp": "uTP",
+            "incoming": "In",
+            "encrypted": "Enc",
+            "seeder": "Seed"
+        },
+        "flagTitles": {
+            "utp": "Connected over uTP",
+            "incoming": "They connected to you",
+            "encrypted": "Encrypted connection",
+            "seeder": "Has the whole torrent"
+        }
     },
     "header": {
         "search": "Search anime",

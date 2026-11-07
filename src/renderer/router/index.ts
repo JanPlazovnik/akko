@@ -14,6 +14,7 @@ const router = createRouter({
         { path: '/media/:id', component: MediaInfo },
         { path: '/player', component: Player },
         { path: '/settings', component: SettingsPage },
+        { path: '/torrent', component: () => import('../pages/Torrent.vue') },
         { path: '/setup', component: () => import('../pages/Setup.vue'), meta: { bare: true } },
         { path: '/playground', component: () => import('../pages/Playground.vue') },
     ],

@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron';
 import type { EpisodeNumbers } from '../../shared/anizip/types';
-import { checkNetwork, startTorrent, stopTorrent } from '../torrent/torrent';
+import { checkNetwork, startTorrent, stopTorrent, torrentDetails } from '../torrent/torrent';
 
 export function registerTorrentHandlers() {
     ipcMain.handle('stream:start', async (_event, magnet: string, episode?: EpisodeNumbers) =>
@@ -12,4 +12,6 @@ export function registerTorrentHandlers() {
     });
 
     ipcMain.handle('stream:check-network', () => checkNetwork());
+
+    ipcMain.handle('stream:details', () => torrentDetails());
 }

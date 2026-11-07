@@ -9,6 +9,7 @@ import {
     type NetworkCheck,
     type StreamStartResult,
     type StreamStats,
+    type TorrentDetails,
 } from '../../shared/ipc/api';
 import { sendToRenderer } from '../context';
 import { SubtitleSession } from '../subtitles/session';
@@ -17,6 +18,7 @@ import { defaultDownloadPath } from '../paths';
 import { createLogger } from '../logger';
 import { DEFAULT_TRACKERS, DHT_BOOTSTRAP, probeTrackers } from './network';
 import { guardUtpConnect } from './utp';
+import { describeTorrent, watchTrackers, type TrackerLog } from './details';
 import type { EpisodeNumbers } from '../../shared/anizip/types';
 import { describeEpisode } from '../../shared/media/types';
 
@@ -33,6 +35,9 @@ let client: WebTorrent | null = null;
 let server: TorrentServer | null = null;
 let active: {
     torrent: Torrent;
+    video: TorrentFile;
+    startedAt: number;
+    trackers: TrackerLog;
     subtitles: SubtitleSession;
     statsTimer: ReturnType<typeof setInterval>;
 } | null = null;
@@ -261,7 +266,9 @@ async function openStream(
     signal: AbortSignal
 ): Promise<StreamStartResult> {
     log.debug('Adding torrent', magnet.slice(0, 80));
+    const startedAt = Date.now();
     const { torrent, ready } = addTorrent(magnet);
+    const trackers = watchTrackers(torrent);
     let opening: Promise<SubtitleSession> | undefined;
     try {
         await guard(ready, signal, METADATA_TIMEOUT_MS, 'Timed out waiting for torrent metadata');
@@ -280,7 +287,7 @@ async function openStream(
             () => sendToRenderer('stream:stats', torrent.infoHash, stats(torrent, video)),
             STATS_INTERVAL_MS
         );
-        active = { torrent, subtitles, statsTimer };
+        active = { torrent, video, startedAt, trackers, subtitles, statsTimer };
         log.debug('Streaming', video.name);
         return {
             torrentId: torrent.infoHash,
@@ -324,4 +331,10 @@ export function stopTorrent(torrentId: string | null): Promise<void> {
     return serialized(async () => {
         if (!torrentId || active?.torrent.infoHash === torrentId) await stopActive();
     });
+}
+
+export function torrentDetails(): TorrentDetails | null {
+    if (!active) return null;
+    const { torrent, video, startedAt, trackers } = active;
+    return describeTorrent(torrent, video, startedAt, trackers, dbGetSettings().keepFiles);
 }

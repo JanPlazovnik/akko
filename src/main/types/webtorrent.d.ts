@@ -11,6 +11,7 @@ declare module 'webtorrent' {
         downloaded: number;
         streamURL: string;
         _client?: WebTorrent;
+        _iterators: Set<unknown>;
         select(priority?: number): void;
         deselect(): void;
         createReadStream(opts?: { start?: number; end?: number }): Readable;
@@ -27,8 +28,34 @@ declare module 'webtorrent' {
         maxConns?: number;
     }
 
+    export interface Wire {
+        type: 'tcpIncoming' | 'tcpOutgoing' | 'utpIncoming' | 'utpOutgoing' | 'webSeed' | 'webrtc';
+        remoteAddress?: string;
+        remotePort?: number;
+        peerId?: string;
+        url?: string;
+        isSeeder?: boolean;
+        downloaded: number;
+        uploaded: number;
+        peerPieces: { get(index: number): boolean };
+        _cryptoHandshakeDone: boolean;
+        downloadSpeed(): number;
+        uploadSpeed(): number;
+    }
+
+    export interface TrackerUpdate {
+        announce: string;
+        complete: number;
+        incomplete: number;
+    }
+
     export interface Torrent extends EventEmitter {
         infoHash: string;
+        pieceLength: number;
+        private?: boolean;
+        announce: string[];
+        wires: Wire[];
+        discovery?: { lsd?: unknown; tracker?: EventEmitter | null };
         name: string;
         length: number;
         downloaded: number;
@@ -73,7 +100,10 @@ declare module 'webtorrent' {
         constructor(opts?: WebTorrentOptions);
         torrents: Torrent[];
         maxConns: number;
-        dht?: { nodes: { count(): number } };
+        dht?: { nodes: { count(): number } } | false | null;
+        lsd: boolean;
+        utp: boolean;
+        natTraversal?: unknown;
         throttleDownload(rate: number): void;
         throttleUpload(rate: number): void;
         downloadSpeed: number;
@@ -92,7 +122,7 @@ declare module 'webtorrent' {
             cb?: (err?: Error) => void
         ): void;
         destroy(cb?: (err?: Error) => void): void;
-        get(torrentId: string): Torrent | null;
+        get(torrentId: string): Promise<Torrent | null>;
         on(event: 'error', cb: (err: Error) => void): this;
         on(event: 'torrent', cb: (torrent: Torrent) => void): this;
     }

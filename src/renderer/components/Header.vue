@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { FlaskConical, Home, Library, Search, Settings, X } from '@lucide/vue';
+import { ArrowDownUp, FlaskConical, Home, Library, Search, Settings, X } from '@lucide/vue';
 import WindowControls from './WindowControls.vue';
 import LogoMark from './LogoMark.vue';
 import { dateOverride, useAmbientEffects, useHoliday } from '../lib/holidays';
 import { celebrate, newYearShow, releaseBat } from '../lib/holiday-effects';
 import { useAccountsStore } from '../stores/accounts';
+import { usePlayerStore } from '../stores/player';
 
 const route = useRoute();
 const router = useRouter();
 const isDev = import.meta.env.DEV;
 const accounts = useAccountsStore();
+const player = usePlayerStore();
 
 const ICON_BUTTON =
     'grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-white/10 hover:text-white';
@@ -168,6 +170,21 @@ onUnmounted(() => clearTimeout(batTimer));
                     @click="router.push('/playground')"
                 >
                     <FlaskConical :size="17" />
+                </button>
+                <button
+                    :class="[
+                        ICON_BUTTON,
+                        'relative',
+                        route.path === '/torrent' && 'bg-white/10 text-white',
+                    ]"
+                    :title="$t('nav.torrent')"
+                    @click="router.push('/torrent')"
+                >
+                    <ArrowDownUp :size="17" />
+                    <span
+                        v-if="player.torrentId"
+                        class="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-accent"
+                    />
                 </button>
                 <button
                     :class="[ICON_BUTTON, route.path === '/settings' && 'bg-white/10 text-white']"
