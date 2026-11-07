@@ -6,7 +6,7 @@ import type { EpisodeNumbers } from '../shared/anizip/types';
 const api: AppApi = {
     startStream: (magnet: string, episode?: EpisodeNumbers) =>
         ipcRenderer.invoke('stream:start', magnet, episode),
-    stopStream: (torrentId: string | null) => ipcRenderer.invoke('stream:stop', torrentId),
+    stopStream: (streamId: string | null) => ipcRenderer.invoke('stream:stop', streamId),
     checkNetwork: () => ipcRenderer.invoke('stream:check-network'),
     torrentDetails: () => ipcRenderer.invoke('stream:details'),
     on: (channel, listener) => {

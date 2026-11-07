@@ -33,14 +33,21 @@ const DHT_WAIT_MS = 10_000;
 
 let client: WebTorrent | null = null;
 let server: TorrentServer | null = null;
-let active: {
+let live: {
     torrent: Torrent;
-    video: TorrentFile;
+    ready: Promise<void>;
     startedAt: number;
     trackers: TrackerLog;
+} | null = null;
+// Episodes from one batch share the torrent but each gets its own id, so a late subtitle or font
+// from the last one never lands on the next
+let stream: {
+    id: string;
+    video: TorrentFile;
     subtitles: SubtitleSession;
     statsTimer: ReturnType<typeof setInterval>;
 } | null = null;
+let streamCount = 0;
 let pendingStart: AbortController | null = null;
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -232,6 +239,8 @@ function addTorrent(magnet: string): { torrent: Torrent; ready: Promise<void> } 
             resolve();
         });
     });
+    // A torrent kept after a cancelled start can fail with nothing waiting on it yet
+    ready.catch(() => undefined);
     return { torrent, ready };
 }
 
@@ -251,13 +260,43 @@ function guard<T>(step: Promise<T>, signal: AbortSignal, timeoutMs: number, mess
     return Promise.race([step, stop]).finally(() => cleanup?.());
 }
 
-async function stopActive() {
-    if (!active) return;
-    const { torrent, subtitles, statsTimer } = active;
-    active = null;
+function closeStream() {
+    if (!stream) return;
+    const { video, subtitles, statsTimer } = stream;
+    stream = null;
     clearInterval(statsTimer);
     subtitles.destroy();
+    if (live && !live.torrent.destroyed) video.deselect();
+}
+
+async function stopActive() {
+    closeStream();
+    if (!live) return;
+    const { torrent } = live;
+    live = null;
     await destroyTorrent(torrent);
+}
+
+async function isLive(magnet: string): Promise<boolean> {
+    if (!live || live.torrent.destroyed) return false;
+    const existing = await getClient()
+        .get(magnet)
+        .catch(() => null);
+    return existing === live.torrent;
+}
+
+// Another episode from the running batch skips the metadata fetch and keeps its peers
+async function liveTorrent(magnet: string) {
+    if (live && (await isLive(magnet))) {
+        log.debug('Reusing torrent', live.torrent.infoHash);
+        closeStream();
+        return live;
+    }
+    await stopActive();
+    log.debug('Adding torrent', magnet.slice(0, 80));
+    const { torrent, ready } = addTorrent(magnet);
+    live = { torrent, ready, startedAt: Date.now(), trackers: watchTrackers(torrent) };
+    return live;
 }
 
 async function openStream(
@@ -265,18 +304,18 @@ async function openStream(
     episode: EpisodeNumbers | undefined,
     signal: AbortSignal
 ): Promise<StreamStartResult> {
-    log.debug('Adding torrent', magnet.slice(0, 80));
-    const startedAt = Date.now();
-    const { torrent, ready } = addTorrent(magnet);
-    const trackers = watchTrackers(torrent);
+    const { torrent, ready } = await liveTorrent(magnet);
     let opening: Promise<SubtitleSession> | undefined;
+    let selected: TorrentFile | undefined;
     try {
         await guard(ready, signal, METADATA_TIMEOUT_MS, 'Timed out waiting for torrent metadata');
         log.debug(`Got metadata for ${torrent.infoHash}, ${torrent.files.length} files`);
         const { video, match, sidecars } = pickFiles(torrent.files, episode);
+        selected = video;
         video.select();
+        const id = `${torrent.infoHash}-${++streamCount}`;
         log.debug('Reading video header');
-        opening = SubtitleSession.open(torrent.infoHash, video, sidecars);
+        opening = SubtitleSession.open(id, video, sidecars);
         const subtitles = await guard(
             opening,
             signal,
@@ -284,13 +323,13 @@ async function openStream(
             'Timed out waiting for peers to send the video'
         );
         const statsTimer = setInterval(
-            () => sendToRenderer('stream:stats', torrent.infoHash, stats(torrent, video)),
+            () => sendToRenderer('stream:stats', id, stats(torrent, video)),
             STATS_INTERVAL_MS
         );
-        active = { torrent, video, startedAt, trackers, subtitles, statsTimer };
+        stream = { id, video, subtitles, statsTimer };
         log.debug('Streaming', video.name);
         return {
-            torrentId: torrent.infoHash,
+            streamId: id,
             match,
             streamUrl: streamUrl(torrent, video),
             tracks: subtitles.tracks,
@@ -298,13 +337,18 @@ async function openStream(
         };
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
-        if (message === 'Cancelled') log.debug('Stream start cancelled');
-        else log.warn('Stream start failed:', message);
         opening?.then(
             (session) => session.destroy(),
             () => undefined
         );
-        await destroyTorrent(torrent);
+        // A newer start may want this torrent too; it or the stop that cancelled this cleans up
+        if (message === 'Cancelled') {
+            log.debug('Stream start cancelled');
+            if (!torrent.destroyed) selected?.deselect();
+        } else {
+            log.warn('Stream start failed:', message);
+            await stopActive();
+        }
         throw err;
     }
 }
@@ -317,7 +361,6 @@ export function startTorrent(magnet: string, episode?: EpisodeNumbers): Promise<
         try {
             if (start.signal.aborted) throw new Error('Cancelled');
             await initClient();
-            await stopActive();
             return await openStream(magnet, episode, start.signal);
         } finally {
             if (pendingStart === start) pendingStart = null;
@@ -325,16 +368,16 @@ export function startTorrent(magnet: string, episode?: EpisodeNumbers): Promise<
     });
 }
 
-// A stop for a specific torrent must not cancel a newer start that is still loading
-export function stopTorrent(torrentId: string | null): Promise<void> {
-    if (!torrentId) pendingStart?.abort();
+// A stop for a specific stream must not cancel a newer start that is still loading
+export function stopTorrent(streamId: string | null): Promise<void> {
+    if (!streamId) pendingStart?.abort();
     return serialized(async () => {
-        if (!torrentId || active?.torrent.infoHash === torrentId) await stopActive();
+        if (!streamId || stream?.id === streamId) await stopActive();
     });
 }
 
 export function torrentDetails(): TorrentDetails | null {
-    if (!active) return null;
-    const { torrent, video, startedAt, trackers } = active;
-    return describeTorrent(torrent, video, startedAt, trackers, dbGetSettings().keepFiles);
+    if (!live || !stream) return null;
+    const { torrent, startedAt, trackers } = live;
+    return describeTorrent(torrent, stream.video, startedAt, trackers, dbGetSettings().keepFiles);
 }

@@ -76,16 +76,16 @@ export class SubtitleSession {
     private destroyed = false;
 
     private constructor(
-        private readonly torrentId: string,
+        private readonly streamId: string,
         private readonly video: TorrentFile
     ) {}
 
     static async open(
-        torrentId: string,
+        streamId: string,
         video: TorrentFile,
         sidecars: TorrentFile[]
     ): Promise<SubtitleSession> {
-        const session = new SubtitleSession(torrentId, video);
+        const session = new SubtitleSession(streamId, video);
         const embedded = MATROSKA_EXTS.has(path.extname(video.name).toLowerCase())
             ? await session.openEmbedded()
             : [];
@@ -118,7 +118,7 @@ export class SubtitleSession {
             .then((attachments) => {
                 const fonts = attachments.filter(isFont).map((a) => a.data);
                 if (fonts.length > 0 && !this.destroyed) {
-                    sendToRenderer('stream:fonts', this.torrentId, fonts);
+                    sendToRenderer('stream:fonts', this.streamId, fonts);
                 }
             })
             .catch((err) => log.warn('Failed to read attachments:', err));
@@ -132,7 +132,7 @@ export class SubtitleSession {
                     start: c.start / 1000,
                     end: c.end / 1000,
                 }));
-                sendToRenderer('stream:chapters', this.torrentId, seconds);
+                sendToRenderer('stream:chapters', this.streamId, seconds);
             })
             .catch((err) => log.warn('Failed to read chapters:', err));
 
@@ -193,7 +193,7 @@ export class SubtitleSession {
     private flush() {
         this.timer = null;
         if (this.destroyed) return;
-        sendToRenderer('stream:subtitles', this.torrentId, this.pending);
+        sendToRenderer('stream:subtitles', this.streamId, this.pending);
         this.pending = {};
     }
 

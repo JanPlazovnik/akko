@@ -194,7 +194,7 @@ export type TorrentDetails = {
 export type FileMatch = 'single' | 'episode' | 'fallback';
 
 export type StreamStartResult = {
-    torrentId: string;
+    streamId: string;
     match: FileMatch;
     streamUrl: string;
     tracks: SubtitleTrack[];
@@ -202,10 +202,10 @@ export type StreamStartResult = {
 };
 
 export type RendererEventMap = {
-    'stream:subtitles': [torrentId: string, batch: SubtitleBatch];
-    'stream:fonts': [torrentId: string, fonts: Uint8Array[]];
-    'stream:chapters': [torrentId: string, chapters: Chapter[]];
-    'stream:stats': [torrentId: string, stats: StreamStats];
+    'stream:subtitles': [streamId: string, batch: SubtitleBatch];
+    'stream:fonts': [streamId: string, fonts: Uint8Array[]];
+    'stream:chapters': [streamId: string, chapters: Chapter[]];
+    'stream:stats': [streamId: string, stats: StreamStats];
     'accounts:changed': [accounts: Accounts];
     'anilist:outage': [outage: string | null];
 };
@@ -216,7 +216,7 @@ export type RendererEventListener<K extends keyof RendererEventMap> = (
 
 export type AppApi = {
     startStream: (magnet: string, episode?: EpisodeNumbers) => Promise<StreamStartResult>;
-    stopStream: (torrentId: string | null) => Promise<void>;
+    stopStream: (streamId: string | null) => Promise<void>;
     checkNetwork: () => Promise<NetworkCheck>;
     torrentDetails: () => Promise<TorrentDetails | null>;
     on: <K extends keyof RendererEventMap>(

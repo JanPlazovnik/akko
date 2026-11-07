@@ -35,7 +35,7 @@ onMounted(() => {
     timer = setInterval(refresh, POLL_MS);
 });
 onUnmounted(() => clearInterval(timer));
-watch(() => player.torrentId, refresh);
+watch(() => player.streamId, refresh);
 
 const fileName = (path: string) => path.split(/[\\/]/).pop() ?? path;
 

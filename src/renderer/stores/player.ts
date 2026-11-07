@@ -47,7 +47,7 @@ export const usePlayerStore = defineStore('player', () => {
     const selection = ref<WatchSelection | null>(null);
     const pickerContext = shallowRef<PickerContext | null>(null);
     const pickerOpen = ref(false);
-    const torrentId = ref<string | null>(null);
+    const streamId = ref<string | null>(null);
     const streamUrl = ref<string | null>(null);
     const loading = ref(false);
     const error = ref<string | null>(null);
@@ -117,20 +117,20 @@ export const usePlayerStore = defineStore('player', () => {
     });
 
     window.api.on('stream:subtitles', (id, batch) => {
-        if (id === torrentId.value) addCues(batch);
+        if (id === streamId.value) addCues(batch);
     });
 
     window.api.on('stream:stats', (id, data) => {
-        if (id !== torrentId.value) return;
+        if (id !== streamId.value) return;
         stats.value = data;
         const slow = data.progress < 1 && data.downloadSpeed < STALL_SPEED;
         slowSince = slow ? (slowSince ?? Date.now()) : null;
         stalled.value = slowSince !== null && Date.now() - slowSince >= STALL_MS;
     });
 
-    // Read while the stream starts, so they can arrive before startStream resolves with the torrent id
+    // Read while the stream starts, so they can arrive before startStream resolves with the stream id
     function forStream(id: string, apply: () => void) {
-        if (id === torrentId.value) apply();
+        if (id === streamId.value) apply();
         else if (loading.value) early.set(id, [...(early.get(id) ?? []), apply]);
     }
 
@@ -139,7 +139,7 @@ export const usePlayerStore = defineStore('player', () => {
     window.api.on('stream:chapters', (id, data) => forStream(id, () => (chapters.value = data)));
 
     // Needs the file's duration, which AniSkip uses to pick submissions timed to this release
-    watch([torrentId, duration], async ([id, length]) => {
+    watch([streamId, duration], async ([id, length]) => {
         const watching = selection.value;
         if (!id || !length || !watching || skipTimesRequested) return;
         skipTimesRequested = true;
@@ -149,7 +149,7 @@ export const usePlayerStore = defineStore('player', () => {
                 watching.episode.number,
                 length
             );
-            if (id === torrentId.value) skipTimes.value = times;
+            if (id === streamId.value) skipTimes.value = times;
         } catch (err) {
             log.warn('Failed to load skip times:', err);
         }
@@ -189,7 +189,7 @@ export const usePlayerStore = defineStore('player', () => {
         selection.value = null;
         pickerContext.value = null;
         pickerOpen.value = false;
-        torrentId.value = null;
+        streamId.value = null;
         streamUrl.value = null;
         loading.value = false;
         error.value = null;
@@ -233,7 +233,7 @@ export const usePlayerStore = defineStore('player', () => {
         try {
             const result = await window.api.startStream(next.torrent.magnet, next.episode);
             if (current !== generation) {
-                await window.api.stopStream(result.torrentId);
+                await window.api.stopStream(result.streamId);
                 return;
             }
             if (result.match === 'fallback') {
@@ -241,8 +241,8 @@ export const usePlayerStore = defineStore('player', () => {
                     `No file in "${next.torrent.title}" matched ${describeEpisode(next.episode)}`
                 );
             }
-            torrentId.value = result.torrentId;
-            early.get(result.torrentId)?.forEach((apply) => apply());
+            streamId.value = result.streamId;
+            early.get(result.streamId)?.forEach((apply) => apply());
             early.clear();
             streamUrl.value = result.streamUrl;
             tracks.value = result.tracks;
@@ -262,7 +262,7 @@ export const usePlayerStore = defineStore('player', () => {
 
     async function stopStream() {
         generation++;
-        const id = torrentId.value;
+        const id = streamId.value;
         reset();
         await window.api.stopStream(id);
     }
@@ -271,7 +271,7 @@ export const usePlayerStore = defineStore('player', () => {
         selection,
         pickerContext,
         pickerOpen,
-        torrentId,
+        streamId,
         streamUrl,
         loading,
         error,

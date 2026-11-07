@@ -182,7 +182,7 @@ onUnmounted(() => clearTimeout(batTimer));
                 >
                     <ArrowDownUp :size="17" />
                     <span
-                        v-if="player.torrentId"
+                        v-if="player.streamId"
                         class="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-accent"
                     />
                 </button>

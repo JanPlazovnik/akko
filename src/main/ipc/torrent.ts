@@ -7,8 +7,8 @@ export function registerTorrentHandlers() {
         startTorrent(magnet, episode)
     );
 
-    ipcMain.handle('stream:stop', async (_event, torrentId: string | null) => {
-        await stopTorrent(torrentId);
+    ipcMain.handle('stream:stop', async (_event, streamId: string | null) => {
+        await stopTorrent(streamId);
     });
 
     ipcMain.handle('stream:check-network', () => checkNetwork());
