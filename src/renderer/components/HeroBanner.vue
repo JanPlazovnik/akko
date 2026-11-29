@@ -42,7 +42,7 @@ const seenLabel = computed(() => {
     if (!first) return '';
     const name = first.user!.name;
     return rest.length
-        ? t('hero.seenByMore', { name, n: rest.length })
+        ? t('hero.seenByOthers', { name, n: rest.length }, rest.length)
         : t('hero.seenBy', { name });
 });
 

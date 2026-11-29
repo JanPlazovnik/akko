@@ -197,7 +197,7 @@
     "hero": {
         "trending": "Trending #{rank}",
         "seenBy": "Seen by {name}",
-        "seenByMore": "Seen by {name} and {n} more"
+        "seenByOthers": "Seen by {name} and {n} other | Seen by {name} and {n} others"
     },
     "library": {
         "search": "Search your list",
