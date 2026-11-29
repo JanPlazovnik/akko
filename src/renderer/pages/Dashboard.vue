@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { useRevalidate } from '../lib/clock';
 import { toast } from '../lib/toast';
 import { useMediaStore } from '../stores/media';
 import { useLoadingStore } from '../stores/loading';
@@ -8,6 +9,8 @@ import type { PickerContext } from '../stores/player';
 import HeroBanner from '../components/HeroBanner.vue';
 import MediaRow from '../components/MediaRow.vue';
 import TorrentPickerDialog from '../components/TorrentPickerDialog.vue';
+
+const DASHBOARD_REFRESH_MS = 15 * 60_000;
 
 const mediaStore = useMediaStore();
 const loadingBar = useLoadingStore();
@@ -18,6 +21,7 @@ onMounted(async () => {
     await mediaStore.fetchDashboard();
     loadingBar.finish();
 });
+useRevalidate(mediaStore.fetchDashboard, DASHBOARD_REFRESH_MS);
 
 watch(
     () => mediaStore.dashboardError,

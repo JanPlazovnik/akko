@@ -9,6 +9,7 @@ import {
 } from '@shared/graphql/queries';
 import type { ResultOf, VariablesOf } from '@shared/graphql/graphql';
 import { anilistMutation, anilistUserQuery, staleWhileRevalidate } from '../lib/anilist';
+import { useRevalidate } from '../lib/clock';
 import { errorMessage } from '../lib/format';
 import { t } from '../i18n';
 import { createLogger } from '../lib/logger';
@@ -228,6 +229,7 @@ export const useListStore = defineStore('list', () => {
     }
 
     watch(() => accounts.anilist?.id, load, { immediate: true });
+    useRevalidate(load, MAX_AGE);
 
     return {
         entries,
