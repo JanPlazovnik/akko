@@ -5,9 +5,8 @@ import { useSettingsStore } from '../stores/settings';
 
 const ARROW = 'M3 2v17l4.5-4.2 2.9 6.4 2.6-1.2-2.8-6.3h6.2Z';
 
-const ARROW_COLORS: Record<Holiday, [fill: string, stroke: string]> = {
+const ARROW_COLORS: Partial<Record<Holiday, [fill: string, stroke: string]>> = {
     HALLOWEEN: ['#2a1640', '#fb923c'],
-    CHRISTMAS: ['#ffffff', '#ef4444'],
     NEW_YEAR: ['#1a1530', '#fcd34d'],
 };
 
@@ -50,7 +49,7 @@ const THEMES: Record<Holiday, Theme> = {
         life: [0.4, 0.8],
         size: [1.5, 3.5],
     },
-    CHRISTMAS: {
+    WINTER: {
         colors: ['#ffffff', '#e0f2fe', '#bae6fd', '#fca5a5'],
         shapes: ['dot', 'dot', 'flake'],
         gravity: 30,
@@ -164,7 +163,7 @@ function drawBuddy(ctx: CanvasRenderingContext2D, holiday: Holiday, time: number
         ctx.ellipse(-0.5, -3, 1.1, 1.6, 0, 0, Math.PI * 2);
         ctx.ellipse(3, -3, 1.1, 1.6, 0, 0, Math.PI * 2);
         ctx.fill();
-    } else if (holiday === 'CHRISTMAS') {
+    } else if (holiday === 'WINTER') {
         ctx.rotate(buddy.spin);
         ctx.strokeStyle = '#ffffff';
         ctx.shadowColor = 'rgb(186 230 253 / 0.9)';
@@ -218,7 +217,7 @@ function draw(time: number) {
     buddy.y += dy;
     if (Math.abs(dx) > 1) buddy.facing = dx > 0 ? 1 : -1;
     buddy.tilt += (Math.max(-0.4, Math.min(0.4, dx * 0.05)) - buddy.tilt) * ease;
-    buddy.spin += dt * (holiday === 'CHRISTMAS' ? 0.8 : 1.6) + Math.hypot(dx, dy) * 0.02;
+    buddy.spin += dt * (holiday === 'WINTER' ? 0.8 : 1.6) + Math.hypot(dx, dy) * 0.02;
 
     if (buddy.alpha > 0.3) {
         buddy.travelled += Math.hypot(dx, dy);
@@ -234,7 +233,7 @@ function draw(time: number) {
     for (const p of particles) {
         p.vx *= 1 - dt * 1.5;
         p.vy += theme.gravity * dt;
-        p.x += p.vx * dt + (holiday === 'CHRISTMAS' ? Math.sin(p.age * 4 + p.spin) * 0.3 : 0);
+        p.x += p.vx * dt + (holiday === 'WINTER' ? Math.sin(p.age * 4 + p.spin) * 0.3 : 0);
         p.y += p.vy * dt;
         drawParticle(ctx, p);
     }
@@ -286,13 +285,15 @@ watch(
     ambient,
     (holiday) => {
         const root = document.documentElement;
-        if (holiday) {
+        const arrow = holiday && ARROW_COLORS[holiday];
+        if (arrow) {
             root.dataset.holidayCursor = holiday;
-            root.style.setProperty('--holiday-cursor', arrowCursor(ARROW_COLORS[holiday]));
+            root.style.setProperty('--holiday-cursor', arrowCursor(arrow));
+        } else delete root.dataset.holidayCursor;
+        if (holiday) {
             pointer.movedAt = performance.now() / 1000;
             wake();
         } else {
-            delete root.dataset.holidayCursor;
             cancelAnimationFrame(frame);
             frame = 0;
             particles = [];

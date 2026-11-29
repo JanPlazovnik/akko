@@ -9,7 +9,7 @@ const holiday = computed(() => (props.holiday === undefined ? today.value : prop
 
 const BAND_COLORS: Record<Holiday, string> = {
     HALLOWEEN: '#fb923c',
-    CHRISTMAS: '#ef4444',
+    WINTER: '#ef4444',
     NEW_YEAR: '#fcd34d',
 };
 
@@ -36,7 +36,7 @@ const SPARKLE = 'M0-1.8Q.2-.2 1.8 0 .2.2 0 1.8-.2.2-1.8 0-.2-.2 0-1.8Z';
 
         <!-- The canvas-coloured stroke keeps the decoration apart from the hat -->
         <circle
-            v-if="holiday === 'CHRISTMAS'"
+            v-if="holiday === 'WINTER'"
             cx="17.8"
             cy="3.6"
             r="1.6"

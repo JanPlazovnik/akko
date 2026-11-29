@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { useAmbientEffects } from '../lib/holidays';
+import { useAmbientSnow } from '../lib/holidays';
 
 const FLAKES = 70;
 
 const canvas = ref<HTMLCanvasElement | null>(null);
-const ambient = useAmbientEffects();
+const ambient = useAmbientSnow();
 const snowing = ref(false);
 
 type Flake = { x: number; y: number; r: number; speed: number; sway: number; phase: number };
@@ -63,7 +63,7 @@ onUnmounted(() => {
 });
 
 watch(
-    () => ambient.value === 'CHRISTMAS',
+    () => ambient.value === true,
     (active) => {
         snowing.value = active;
         cancelAnimationFrame(frame);

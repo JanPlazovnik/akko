@@ -9,7 +9,7 @@ import HolidaySnow from './HolidaySnow.vue';
 import { accentStyle, profileColor } from '../lib/accent';
 import { useFollowingEntries } from '../lib/following';
 import { genreLabel, mediaMeta, stripHtml } from '../lib/media-labels';
-import { useHoliday } from '../lib/holidays';
+import { useSnow } from '../lib/holidays';
 import { t } from '../i18n';
 
 const SLIDE_MS = 7000;
@@ -18,7 +18,7 @@ const SEEN_AVATARS = 3;
 const props = defineProps<{ items: Media[] }>();
 const mediaStore = useMediaStore();
 const accounts = useAccountsStore();
-const holiday = useHoliday();
+const snow = useSnow();
 
 const heroIndex = ref(0);
 const paused = ref(false);
@@ -88,7 +88,7 @@ function go(index: number) {
             </div>
         </Transition>
 
-        <HolidaySnow v-if="holiday === 'CHRISTMAS'" />
+        <HolidaySnow v-if="snow" />
 
         <Transition name="hero-fade" mode="out-in">
             <div

@@ -169,6 +169,6 @@ export function celebrate(holiday: Holiday) {
     if (holiday === 'HALLOWEEN') {
         const logo = document.querySelector('[data-holiday-logo]')?.getBoundingClientRect();
         batSwarm(logo ? logo.left + logo.width / 2 : 30, logo ? logo.top + logo.height / 2 : 28);
-    } else if (holiday === 'CHRISTMAS') snowFlurry();
+    } else if (holiday === 'WINTER') snowFlurry();
     else newYearShow();
 }
