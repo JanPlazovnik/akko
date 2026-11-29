@@ -2,6 +2,7 @@ import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePlayerStore } from '../stores/player';
 import { useSettingsStore } from '../stores/settings';
+import { now } from './clock';
 
 export type Holiday = 'HALLOWEEN' | 'CHRISTMAS' | 'NEW_YEAR';
 
@@ -38,16 +39,12 @@ export function holidayOn(date: Date): Holiday | null {
 // The Playground sets this to preview a date; it isn't saved
 export const dateOverride = ref<Date | null>(null);
 
-// Hourly, so a window that opens at midnight shows up without a restart
-const now = ref(new Date());
-setInterval(() => (now.value = new Date()), 60 * 60 * 1000);
-
 export function useHoliday() {
     const settings = useSettingsStore();
     return computed(() => {
         if (dateOverride.value) return holidayOn(dateOverride.value);
         if (settings.settings?.holidayEffects === false) return null;
-        return holidayOn(now.value);
+        return holidayOn(new Date(now.value));
     });
 }
 

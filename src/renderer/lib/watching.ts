@@ -1,4 +1,5 @@
 import type { Episode } from '@shared/anizip/types';
+import { now } from './clock';
 
 // The last 3 minutes or 10% is usually just the ending. At least half has to
 // play out, or short videos would count as finished right away.
@@ -7,7 +8,7 @@ export const finishedAt = (duration: number) =>
 
 export function isUnaired(ep: Episode) {
     if (!ep.airDate) return !ep.title;
-    return Date.parse(ep.airDate) > Date.now();
+    return Date.parse(ep.airDate) > now.value;
 }
 
 type Airing = { nextAiringEpisode?: { episode: number; airingAt: number } | null };
@@ -16,7 +17,7 @@ type Airing = { nextAiringEpisode?: { episode: number; airingAt: number } | null
 // have aired since the media was fetched, so its time is checked too.
 export function airedEpisodes({ nextAiringEpisode: next }: Airing): number | null {
     if (!next) return null;
-    return next.airingAt * 1000 <= Date.now() ? next.episode : next.episode - 1;
+    return next.airingAt * 1000 <= now.value ? next.episode : next.episode - 1;
 }
 
 export function formatTimestamp(seconds: number): string {

@@ -1,4 +1,5 @@
 import { i18n } from '../i18n';
+import { now } from './clock';
 
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
 
@@ -29,7 +30,7 @@ const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
 export function formatRelativeDate(value: string): string | null {
     const time = Date.parse(value);
     if (Number.isNaN(time)) return null;
-    const seconds = (time - Date.now()) / 1000;
+    const seconds = (time - now.value) / 1000;
     const [unit, size] = RELATIVE_STEPS.find(([, s]) => Math.abs(seconds) >= s) ?? ['minute', 60];
     const relativeTime = new Intl.RelativeTimeFormat(i18n.global.locale.value, { numeric: 'auto' });
     return relativeTime.format(Math.round(seconds / size), unit);
