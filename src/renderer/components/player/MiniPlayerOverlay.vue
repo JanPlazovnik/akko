@@ -50,7 +50,7 @@ const BUTTON =
 
         <div class="min-w-0 px-3 pb-3">
             <p class="truncate text-xs font-semibold">{{ player.title }}</p>
-            <p class="truncate text-[11px] text-white/60"><EpisodeLabel /></p>
+            <p class="truncate text-[11px] text-muted"><EpisodeLabel /></p>
         </div>
     </div>
 

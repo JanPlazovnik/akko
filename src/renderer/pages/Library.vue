@@ -71,29 +71,29 @@ const select = (status: ListStatus) => void router.replace({ query: { status } }
                     'flex cursor-pointer items-baseline gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
                     active === tab.status
                         ? 'bg-white/10 text-white'
-                        : 'text-white/50 hover:text-white',
+                        : 'text-muted hover:text-white',
                 ]"
                 @click="select(tab.status)"
             >
                 {{ tab.label }}
-                <span class="text-xs text-white/35 tabular-nums">{{ tab.count }}</span>
+                <span class="text-xs text-faint tabular-nums">{{ tab.count }}</span>
             </button>
 
             <label
                 class="ml-auto flex h-8 w-60 cursor-text items-center gap-2 rounded-full bg-white/5 px-3.5 text-sm ring-1 ring-line transition-colors focus-within:bg-white/10 focus-within:ring-white/20 hover:bg-white/8"
             >
-                <Search :size="13" class="shrink-0 text-white/40" />
+                <Search :size="13" class="shrink-0 text-faint" />
                 <input
                     v-model="query"
                     type="text"
                     spellcheck="false"
                     :placeholder="$t('library.search')"
-                    class="w-0 min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-white/40"
+                    class="w-0 min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-faint"
                     @keydown.esc="query = ''"
                 />
                 <button
                     v-if="query"
-                    class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-white/50 hover:bg-white/10 hover:text-white"
+                    class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white"
                     :title="$t('common.clear')"
                     @click.prevent="query = ''"
                 >
@@ -108,7 +108,7 @@ const select = (status: ListStatus) => void router.replace({ query: { status } }
                 class="flex flex-col items-center gap-3 py-24 text-center"
             >
                 <p class="font-display text-xl font-semibold">{{ $t('library.connectTitle') }}</p>
-                <p class="max-w-sm text-sm text-white/45">
+                <p class="max-w-sm text-sm text-faint">
                     {{ $t('library.connectBody') }}
                 </p>
                 <RouterLink
@@ -121,7 +121,7 @@ const select = (status: ListStatus) => void router.replace({ query: { status } }
 
             <p v-else-if="list.error && !list.entries.length" class="py-24 text-center text-sm">
                 <span class="text-red-400">{{ $t('library.loadFailed') }}</span>
-                <span class="text-white/45"> {{ list.error }}</span>
+                <span class="text-faint"> {{ list.error }}</span>
             </p>
 
             <div
@@ -138,10 +138,10 @@ const select = (status: ListStatus) => void router.replace({ query: { status } }
                 </template>
             </div>
 
-            <p v-else-if="words.length" class="py-24 text-center text-sm text-white/40">
+            <p v-else-if="words.length" class="py-24 text-center text-sm text-faint">
                 {{ $t('library.noMatches', { status: activeLabel, query: query.trim() }) }}
             </p>
-            <p v-else class="py-24 text-center text-sm text-white/40">
+            <p v-else class="py-24 text-center text-sm text-faint">
                 {{ $t('library.empty', { status: activeLabel }) }}
             </p>
         </div>

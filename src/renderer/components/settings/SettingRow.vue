@@ -11,7 +11,7 @@ defineProps<{ title: string; description?: string; disabled?: boolean }>();
             </p>
             <p
                 v-if="description || $slots.description"
-                class="mt-0.5 text-xs leading-relaxed text-white/45"
+                class="mt-0.5 text-xs leading-relaxed text-faint"
             >
                 <slot name="description">{{ description }}</slot>
             </p>

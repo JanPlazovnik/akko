@@ -164,7 +164,7 @@ async function next() {
                         :key="item"
                         :class="[
                             'flex items-center gap-3 rounded-lg px-2 py-2 text-sm',
-                            i === step ? 'bg-white/8 font-medium text-white' : 'text-white/45',
+                            i === step ? 'bg-white/8 font-medium text-white' : 'text-faint',
                         ]"
                     >
                         <span
@@ -193,7 +193,7 @@ async function next() {
                             <h1 class="mt-8 font-display text-3xl font-semibold tracking-tight">
                                 {{ $t('setup.welcome.title') }}
                             </h1>
-                            <p class="mt-3 max-w-lg leading-relaxed text-white/65">
+                            <p class="mt-3 max-w-lg leading-relaxed text-muted">
                                 {{ $t('setup.welcome.body') }}
                             </p>
                             <ol class="mt-10 max-w-lg divide-y divide-line border-y border-line">
@@ -205,9 +205,7 @@ async function next() {
                                     <span class="w-24 shrink-0 font-medium text-white">
                                         {{ $t(`setup.steps.${item}`) }}
                                     </span>
-                                    <span class="text-white/65">{{
-                                        $t(`setup.intro.${item}`)
-                                    }}</span>
+                                    <span class="text-muted">{{ $t(`setup.intro.${item}`) }}</span>
                                 </li>
                             </ol>
                         </template>
@@ -216,7 +214,7 @@ async function next() {
                             <h1 class="font-display text-2xl font-semibold tracking-tight">
                                 {{ $t('setup.storage.title') }}
                             </h1>
-                            <p class="mt-2 text-sm text-white/50">
+                            <p class="mt-2 text-sm text-muted">
                                 {{ $t('setup.storage.body') }}
                             </p>
                             <div
@@ -225,7 +223,7 @@ async function next() {
                             >
                                 <SettingRow :title="$t('settings.torrents.location')">
                                     <template #description>
-                                        <span class="font-mono text-[11px] break-all text-white/55">
+                                        <span class="font-mono text-[11px] break-all text-muted">
                                             {{ store.downloadPath }}
                                         </span>
                                         <span v-if="!store.settings.downloadPath" class="ml-1.5">
@@ -262,7 +260,7 @@ async function next() {
                             <h1 class="font-display text-2xl font-semibold tracking-tight">
                                 {{ $t('setup.networkStep.title') }}
                             </h1>
-                            <p class="mt-2 text-sm text-white/50">
+                            <p class="mt-2 text-sm text-muted">
                                 {{ $t('setup.networkStep.body') }}
                             </p>
                             <CheckStatus
@@ -276,7 +274,7 @@ async function next() {
                             <h1 class="font-display text-2xl font-semibold tracking-tight">
                                 {{ $t('setup.sources.title') }}
                             </h1>
-                            <p class="mt-2 mb-6 text-sm text-white/50">
+                            <p class="mt-2 mb-6 text-sm text-muted">
                                 {{ $t('setup.sources.body') }}
                             </p>
                             <ExtensionsSettings />
@@ -287,13 +285,13 @@ async function next() {
                 <footer class="flex items-center gap-3 border-t border-line px-10 py-4">
                     <button
                         v-if="step > 0"
-                        :class="[BUTTON, 'bg-transparent text-white/60 hover:text-white']"
+                        :class="[BUTTON, 'bg-transparent text-muted hover:text-white']"
                         @click="step--"
                     >
                         <ArrowLeft :size="15" />
                         {{ $t('common.back') }}
                     </button>
-                    <p v-if="blocker" class="ml-auto text-xs text-white/45">{{ blocker }}</p>
+                    <p v-if="blocker" class="ml-auto text-xs text-faint">{{ blocker }}</p>
                     <button
                         :disabled="blocker !== null"
                         :class="[

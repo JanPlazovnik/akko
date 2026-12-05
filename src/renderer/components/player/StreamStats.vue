@@ -35,7 +35,7 @@ const items = computed(() => {
             :title="item.title"
             class="flex items-center gap-1.5"
         >
-            <component :is="item.icon" :size="12" class="text-white/45" />
+            <component :is="item.icon" :size="12" class="text-faint" />
             {{ item.label }}
         </span>
         <span

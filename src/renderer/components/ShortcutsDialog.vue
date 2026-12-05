@@ -39,11 +39,11 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown));
                     <DialogTitle class="font-display text-xl font-semibold">
                         {{ $t('shortcuts.title') }}
                     </DialogTitle>
-                    <DialogDescription class="mt-1 text-xs text-white/45">
+                    <DialogDescription class="mt-1 text-xs text-faint">
                         {{ $t('shortcuts.description') }}
                     </DialogDescription>
                     <DialogClose
-                        class="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+                        class="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full text-faint transition-colors hover:bg-white/10 hover:text-white"
                     >
                         <X :size="16" />
                     </DialogClose>
@@ -51,7 +51,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown));
 
                 <div class="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
                     <section v-for="group in SHORTCUT_GROUPS" :key="group.title" class="mt-5">
-                        <h3 class="text-xs font-medium text-white/55">
+                        <h3 class="text-xs font-medium text-muted">
                             {{ $t(`shortcuts.groups.${group.title}`) }}
                         </h3>
                         <ul class="mt-2 divide-y divide-line">

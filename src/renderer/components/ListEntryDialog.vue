@@ -101,13 +101,13 @@ async function remove() {
                         <DialogTitle class="truncate pr-8 font-display text-xl font-semibold">
                             {{ media ? accounts.titleOf(media) : $t('listEntry.fallbackTitle') }}
                         </DialogTitle>
-                        <DialogDescription class="mt-1 text-xs text-white/45">
+                        <DialogDescription class="mt-1 text-xs text-faint">
                             {{ entry ? $t('listEntry.edit') : $t('listEntry.add') }}
                             <template v-if="media">· {{ mediaMeta(media).join(' · ') }}</template>
                         </DialogDescription>
                     </div>
                     <DialogClose
-                        class="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+                        class="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full text-faint transition-colors hover:bg-white/10 hover:text-white"
                     >
                         <X :size="16" />
                     </DialogClose>

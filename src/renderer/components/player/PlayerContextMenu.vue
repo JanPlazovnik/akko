@@ -34,8 +34,8 @@ const dialogOpen = computed(() => player.pickerOpen || shortcutsOpen.value);
 
 const ITEM =
     'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-white/85 outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-35 data-highlighted:bg-white/10 data-highlighted:text-white';
-const ICON = 'shrink-0 text-white/55';
-const KEY = 'ml-auto pl-8 text-xs text-white/35';
+const ICON = 'shrink-0 text-muted';
+const KEY = 'ml-auto pl-8 text-xs text-faint';
 const SEPARATOR = 'mx-2 my-1 h-px bg-line';
 </script>
 

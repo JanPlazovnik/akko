@@ -278,7 +278,7 @@ onUnmounted(() => scrollObserver?.disconnect());
 
             <button
                 v-if="hasActiveFilters"
-                class="flex items-center gap-1 h-8 px-3 rounded-full text-xs bg-neutral-800 hover:bg-neutral-700 text-white/50 hover:text-white transition-colors"
+                class="flex items-center gap-1 h-8 px-3 rounded-full text-xs bg-neutral-800 hover:bg-neutral-700 text-muted hover:text-white transition-colors"
                 @click="clearFilters"
             >
                 <X :size="11" /> {{ $t('common.clear') }}
@@ -304,14 +304,14 @@ onUnmounted(() => scrollObserver?.disconnect());
             <div ref="sentinel" class="h-4 mt-2" />
             <div v-if="failed && !loading" class="flex justify-center pb-4">
                 <button
-                    class="h-8 px-3 rounded-full text-xs bg-neutral-800 hover:bg-neutral-700 text-white/50 hover:text-white transition-colors"
+                    class="h-8 px-3 rounded-full text-xs bg-neutral-800 hover:bg-neutral-700 text-muted hover:text-white transition-colors"
                     @click="retry"
                 >
                     {{ $t('search.tryAgain') }}
                 </button>
             </div>
             <div v-else-if="!hasNextPage && results.length" class="flex justify-center pb-4">
-                <span class="text-white/15 text-xs">{{ $t('search.end') }}</span>
+                <span class="text-faint text-xs">{{ $t('search.end') }}</span>
             </div>
         </div>
     </div>

@@ -66,9 +66,9 @@ const files = computed(() => {
 
 const FLAGS: PeerFlag[] = ['seeder', 'utp', 'incoming', 'encrypted'];
 
-const STAT_LABEL = 'text-xs text-white/45';
+const STAT_LABEL = 'text-xs text-faint';
 const TABLE = 'overflow-hidden rounded-xl bg-raised/60 ring-1 ring-line';
-const HEAD = 'px-5 py-2.5 text-xs whitespace-nowrap text-white/40';
+const HEAD = 'px-5 py-2.5 text-xs whitespace-nowrap text-faint';
 const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
 </script>
 
@@ -86,7 +86,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
             <div class="max-w-sm text-center">
                 <Radio :size="28" class="mx-auto text-white/25" />
                 <p class="mt-4 font-display text-lg font-medium">{{ $t('torrent.idle') }}</p>
-                <p class="mt-1 text-sm text-white/45">{{ $t('torrent.idleDescription') }}</p>
+                <p class="mt-1 text-sm text-faint">{{ $t('torrent.idleDescription') }}</p>
             </div>
         </div>
 
@@ -97,7 +97,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                         {{ details.name }}
                     </h2>
                     <button
-                        class="mt-1 inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-white/40 transition-colors hover:text-white/70"
+                        class="mt-1 inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-faint transition-colors hover:text-white/70"
                         :title="$t('torrent.copyHash')"
                         @click="copyHash"
                     >
@@ -123,7 +123,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                 :style="{ width: `${details.video.progress * 100}%` }"
                             />
                         </div>
-                        <p class="mt-2 text-xs text-white/45 tabular-nums">
+                        <p class="mt-2 text-xs text-faint tabular-nums">
                             {{
                                 $t('torrent.ofSize', {
                                     downloaded: formatBytes(details.video.downloaded),
@@ -200,10 +200,10 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                 ]"
                             />
                             <div>
-                                <p :class="['text-sm', !details.protocols[key] && 'text-white/45']">
+                                <p :class="['text-sm', !details.protocols[key] && 'text-faint']">
                                     {{ $t(`torrent.protocols.${key}`) }}
                                 </p>
-                                <p class="text-xs text-white/40">
+                                <p class="text-xs text-faint">
                                     {{ $t(`torrent.protocols.${key}Description`) }}
                                 </p>
                             </div>
@@ -226,9 +226,9 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                             type="text"
                             spellcheck="false"
                             :placeholder="$t('torrent.filterFiles')"
-                            class="h-9 w-72 rounded-lg bg-white/5 px-3 text-sm ring-1 ring-line outline-none placeholder:text-white/35 focus:bg-white/8 focus:ring-white/20"
+                            class="h-9 w-72 rounded-lg bg-white/5 px-3 text-sm ring-1 ring-line outline-none placeholder:text-faint focus:bg-white/8 focus:ring-white/20"
                         />
-                        <span class="text-xs text-white/40 tabular-nums">
+                        <span class="text-xs text-faint tabular-nums">
                             {{
                                 $t('torrent.fileCount', {
                                     shown: files.length,
@@ -249,7 +249,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                     <p
                                         :class="[
                                             'truncate',
-                                            file.selected ? 'font-medium' : 'text-white/60',
+                                            file.selected ? 'font-medium' : 'text-muted',
                                         ]"
                                         :title="file.path"
                                     >
@@ -259,7 +259,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                         {{ $t('torrent.streaming') }}
                                     </p>
                                 </div>
-                                <div :class="[ROW, 'text-right text-white/60 tabular-nums']">
+                                <div :class="[ROW, 'text-right text-muted tabular-nums']">
                                     {{ formatBytes(file.size) }}
                                 </div>
                                 <div :class="[ROW, 'flex items-center gap-2.5']">
@@ -272,7 +272,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                             :style="{ width: `${file.progress * 100}%` }"
                                         />
                                     </div>
-                                    <span class="w-9 text-right text-xs text-white/50 tabular-nums">
+                                    <span class="w-9 text-right text-xs text-muted tabular-nums">
                                         {{ formatPercent(file.progress) }}
                                     </span>
                                 </div>
@@ -288,10 +288,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                     :description="$t('torrent.peersDescription')"
                 >
                     <div :class="TABLE">
-                        <p
-                            v-if="details.peers.length === 0"
-                            class="px-5 py-4 text-sm text-white/45"
-                        >
+                        <p v-if="details.peers.length === 0" class="px-5 py-4 text-sm text-faint">
                             {{ $t('torrent.noPeers') }}
                         </p>
                         <div
@@ -318,17 +315,17 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                 <div :class="[ROW, 'truncate font-mono text-xs leading-5']">
                                     {{ peer.address }}
                                 </div>
-                                <div :class="[ROW, 'truncate text-white/60']">
+                                <div :class="[ROW, 'truncate text-muted']">
                                     {{ peer.client || '—' }}
                                 </div>
-                                <div :class="[ROW, 'text-white/60 tabular-nums']">
+                                <div :class="[ROW, 'text-muted tabular-nums']">
                                     {{ formatPercent(peer.progress) }}
                                 </div>
                                 <div
                                     :class="[
                                         ROW,
                                         'flex items-center justify-end gap-1 tabular-nums',
-                                        peer.downloadSpeed < 1 && 'text-white/30',
+                                        peer.downloadSpeed < 1 && 'text-faint',
                                     ]"
                                 >
                                     <ArrowDown :size="11" class="shrink-0" />
@@ -338,16 +335,16 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                     :class="[
                                         ROW,
                                         'flex items-center justify-end gap-1 tabular-nums',
-                                        peer.uploadSpeed < 1 && 'text-white/30',
+                                        peer.uploadSpeed < 1 && 'text-faint',
                                     ]"
                                 >
                                     <ArrowUp :size="11" class="shrink-0" />
                                     {{ formatSpeed(peer.uploadSpeed) }}
                                 </div>
-                                <div :class="[ROW, 'text-right text-white/60 tabular-nums']">
+                                <div :class="[ROW, 'text-right text-muted tabular-nums']">
                                     {{ formatBytes(peer.downloaded) }}
                                 </div>
-                                <div :class="[ROW, 'text-right text-white/60 tabular-nums']">
+                                <div :class="[ROW, 'text-right text-muted tabular-nums']">
                                     {{ formatBytes(peer.uploaded) }}
                                 </div>
                                 <div :class="[ROW, 'flex items-center gap-1']">
@@ -355,7 +352,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                         v-for="flag in FLAGS.filter((f) => peer.flags.includes(f))"
                                         :key="flag"
                                         :title="$t(`torrent.flagTitles.${flag}`)"
-                                        class="rounded border border-white/12 px-1.5 text-[10px] leading-4 text-white/50"
+                                        class="rounded border border-white/12 px-1.5 text-[10px] leading-4 text-muted"
                                     >
                                         {{ $t(`torrent.flags.${flag}`) }}
                                     </span>
@@ -374,7 +371,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                     <div :class="TABLE">
                         <p
                             v-if="details.trackers.length === 0"
-                            class="px-5 py-4 text-sm text-white/45"
+                            class="px-5 py-4 text-sm text-faint"
                         >
                             {{ $t('torrent.noTrackers') }}
                         </p>
@@ -402,7 +399,7 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
                                 <div :class="[ROW, 'text-right tabular-nums']">
                                     {{ tracker.leechers ?? '—' }}
                                 </div>
-                                <div :class="[ROW, 'text-right text-white/50']">
+                                <div :class="[ROW, 'text-right text-muted']">
                                     {{
                                         tracker.lastAnnounce
                                             ? formatRelativeDate(

@@ -60,7 +60,7 @@ function select(value: string) {
                     :class="[
                         'flex items-center justify-between px-3 py-1.5 text-xs cursor-pointer outline-none select-none rounded-md mx-1 transition-colors',
                         'data-[highlighted]:bg-white/8',
-                        modelValue === opt.value ? 'text-white' : 'text-white/50',
+                        modelValue === opt.value ? 'text-white' : 'text-muted',
                     ]"
                     @select="() => select(opt.value)"
                 >
@@ -68,7 +68,7 @@ function select(value: string) {
                     <Check
                         v-if="modelValue === opt.value"
                         :size="11"
-                        class="ml-3 shrink-0 text-white/60"
+                        class="ml-3 shrink-0 text-muted"
                     />
                 </DropdownMenuItem>
             </DropdownMenuContent>

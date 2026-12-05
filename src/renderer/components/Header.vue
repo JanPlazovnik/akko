@@ -20,7 +20,7 @@ const ICON_BUTTON =
 
 const navLink = (active: boolean) => [
     'no-drag flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-    active ? 'bg-white/10 text-white' : 'text-white/50 hover:text-white',
+    active ? 'bg-white/10 text-white' : 'text-muted hover:text-white',
 ];
 
 const searchInput = ref<HTMLInputElement | null>(null);
@@ -58,7 +58,8 @@ function onSearchKeydown(event: KeyboardEvent) {
 
 function onKeydown(event: KeyboardEvent) {
     const target = event.target;
-    const typing = target instanceof Element && target.closest('input, textarea, [contenteditable]');
+    const typing =
+        target instanceof Element && target.closest('input, textarea, [contenteditable]');
     if ((event.ctrlKey && event.key.toLowerCase() === 'k') || (event.key === '/' && !typing)) {
         event.preventDefault();
         searchInput.value?.focus();
@@ -133,21 +134,21 @@ onUnmounted(() => clearTimeout(batTimer));
                     : 'bg-white/5 ring-line hover:bg-white/8',
             ]"
         >
-            <Search :size="14" class="shrink-0 text-white/40" />
+            <Search :size="14" class="shrink-0 text-faint" />
             <input
                 ref="searchInput"
                 v-model="query"
                 type="text"
                 spellcheck="false"
                 :placeholder="$t('header.search')"
-                class="w-0 min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-white/40"
+                class="w-0 min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-faint"
                 @focus="openSearch"
                 @input="onSearchInput"
                 @keydown="onSearchKeydown"
             />
             <button
                 v-if="query"
-                class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-white/50 hover:bg-white/10 hover:text-white"
+                class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white"
                 :title="$t('common.clear')"
                 @click.prevent="clearSearch"
             >
@@ -155,14 +156,14 @@ onUnmounted(() => clearTimeout(batTimer));
             </button>
             <kbd
                 v-else
-                class="shrink-0 rounded-md bg-white/8 px-1.5 py-0.5 font-sans text-[10px] font-medium text-white/40 group-focus-within:hidden"
+                class="shrink-0 rounded-md bg-white/8 px-1.5 py-0.5 font-sans text-[10px] font-medium text-faint group-focus-within:hidden"
             >
                 {{ $t('header.searchShortcut') }}
             </kbd>
         </label>
 
         <div class="flex items-center justify-end self-stretch">
-            <div class="no-drag flex items-center gap-1 pr-2 text-white/55">
+            <div class="no-drag flex items-center gap-1 pr-2 text-muted">
                 <button
                     v-if="isDev"
                     :class="ICON_BUTTON"

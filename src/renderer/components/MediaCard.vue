@@ -177,7 +177,7 @@ function navigate() {
                 <div class="-mt-6 relative px-4 pb-4">
                     <p class="font-display text-lg leading-tight font-semibold">{{ title }}</p>
 
-                    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-white/50">
+                    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
                         <span
                             v-if="item.averageScore"
                             class="flex items-center gap-1 font-semibold text-white/90"
@@ -191,7 +191,7 @@ function navigate() {
                         </template>
                     </div>
 
-                    <p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-white/60">
+                    <p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted">
                         {{ synopsis }}
                     </p>
 
@@ -208,7 +208,7 @@ function navigate() {
                             <span
                                 v-for="genre in (item.genres ?? []).filter(Boolean).slice(0, 2)"
                                 :key="genre!"
-                                class="rounded-full bg-white/6 px-2.5 py-1 text-[11px] whitespace-nowrap text-white/50"
+                                class="rounded-full bg-white/6 px-2.5 py-1 text-[11px] whitespace-nowrap text-muted"
                             >
                                 {{ genreLabel(genre!) }}
                             </span>
@@ -259,7 +259,7 @@ function navigate() {
 
             <div class="mt-2.5 px-0.5">
                 <p class="truncate text-[13px] font-medium leading-snug">{{ title }}</p>
-                <p class="mt-0.5 flex justify-between gap-2 text-[11px] text-white/40">
+                <p class="mt-0.5 flex justify-between gap-2 text-[11px] text-faint">
                     <span class="truncate">{{ label ?? seasonLabel(item) }}</span>
                     <span class="shrink-0">{{ formatLabel(item) }}</span>
                 </p>

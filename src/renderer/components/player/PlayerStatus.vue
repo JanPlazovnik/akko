@@ -71,14 +71,14 @@ const idle = computed(() => !player.loading && !player.error);
             <Loader2 v-if="player.loading" :size="30" class="animate-spin text-accent" />
             <AlertTriangle v-else :size="30" class="text-red-400" />
             <div class="space-y-1">
-                <p v-if="player.title" class="text-sm font-medium text-white/50">
+                <p v-if="player.title" class="text-sm font-medium text-muted">
                     {{ player.title }}
                 </p>
                 <h2 class="font-display text-3xl font-semibold text-balance">
                     <EpisodeLabel />
                 </h2>
             </div>
-            <p :class="['text-sm', player.error ? 'text-red-300/90' : 'text-white/50']">
+            <p :class="['text-sm', player.error ? 'text-red-300/90' : 'text-muted']">
                 {{ player.error ?? $t('player.connecting') }}
             </p>
             <button

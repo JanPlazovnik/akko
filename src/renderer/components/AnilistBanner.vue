@@ -20,7 +20,7 @@ onUnmounted(() => unsubscribe?.());
     >
         <CloudOff :size="15" class="shrink-0 text-amber-400" />
         <span class="font-medium text-amber-100">{{ $t('anilistBanner.title') }}</span>
-        <span class="min-w-0 truncate text-white/45" :title="outage">
+        <span class="min-w-0 truncate text-faint" :title="outage">
             {{ $t('anilistBanner.detail', { reason: outage }) }}
         </span>
     </div>

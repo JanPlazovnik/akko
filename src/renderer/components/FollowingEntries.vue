@@ -28,7 +28,7 @@ const scoreMax = computed(() => accounts.scoreScale().max);
 
 <template>
     <div v-if="entries.length" class="mt-6">
-        <h2 class="mb-2 text-xs font-medium text-white/55">
+        <h2 class="mb-2 text-xs font-medium text-muted">
             {{ $t('mediaInfo.following') }}
         </h2>
         <div class="flex flex-wrap items-center gap-2">
@@ -46,10 +46,10 @@ const scoreMax = computed(() => accounts.scoreScale().max);
                     :style="{ '--tw-ring-color': profileColor(entry.user!.options?.profileColor) }"
                 />
                 <span class="text-sm font-medium text-white/85">{{ entry.user!.name }}</span>
-                <span class="text-xs text-white/40">{{ listLabel(entry, episodeTotal) }}</span>
+                <span class="text-xs text-faint">{{ listLabel(entry, episodeTotal) }}</span>
                 <span
                     v-if="entry.score"
-                    class="flex items-center gap-0.5 text-xs text-white/60 tabular-nums"
+                    class="flex items-center gap-0.5 text-xs text-muted tabular-nums"
                     :title="$t('mediaInfo.scoreOutOf', { score: entry.score, max: scoreMax })"
                 >
                     <Star :size="11" class="-mt-px fill-accent text-accent" />
@@ -58,7 +58,7 @@ const scoreMax = computed(() => accounts.scoreScale().max);
             </RouterLink>
             <button
                 v-if="hidden > 0"
-                class="h-9 cursor-pointer rounded-full px-3 text-xs font-semibold text-white/50 transition-colors hover:bg-white/8 hover:text-white"
+                class="h-9 cursor-pointer rounded-full px-3 text-xs font-semibold text-muted transition-colors hover:bg-white/8 hover:text-white"
                 @click="expanded = true"
             >
                 {{ $t('mediaInfo.moreFollowing', { n: hidden }) }}

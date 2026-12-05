@@ -143,7 +143,7 @@ function onAction(t: Toast) {
                         <p>{{ t.message }}</p>
                         <p
                             v-if="t.detail"
-                            class="truncate text-[13px] text-white/50"
+                            class="truncate text-[13px] text-muted"
                             :title="t.detail"
                         >
                             {{ t.detail }}
@@ -157,7 +157,7 @@ function onAction(t: Toast) {
                         {{ t.action.label }}
                     </button>
                     <button
-                        class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+                        class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-faint transition-colors hover:bg-white/10 hover:text-white"
                         :aria-label="$t('common.dismiss')"
                         @click="dismissToast(t.id)"
                     >

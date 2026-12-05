@@ -107,7 +107,7 @@ async function updateExtension(id: string) {
             <button
                 v-if="store.installed.length"
                 :disabled="checkingUpdates"
-                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-white/60 hover:text-white hover:bg-white/8 transition-colors disabled:opacity-40"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-muted hover:text-white hover:bg-white/8 transition-colors disabled:opacity-40"
                 @click="checkUpdates"
             >
                 <RefreshCw :size="13" :class="{ 'animate-spin': checkingUpdates }" />
@@ -136,13 +136,13 @@ async function updateExtension(id: string) {
                     v-else
                     class="w-7 h-7 rounded-md bg-white/8 shrink-0 flex items-center justify-center"
                 >
-                    <Globe :size="14" class="text-white/30" />
+                    <Globe :size="14" class="text-faint" />
                 </div>
 
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-medium">{{ ext.name }}</span>
-                        <span class="text-[11px] text-white/30">{{
+                        <span class="text-[11px] text-faint">{{
                             $t('extensions.version', { version: ext.version })
                         }}</span>
                         <span
@@ -161,10 +161,10 @@ async function updateExtension(id: string) {
                         >
                             {{ accuracyLabel(ext.accuracy) }}
                         </span>
-                        <span class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-white/40">
+                        <span class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-faint">
                             {{ ext.type }}
                         </span>
-                        <span class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-white/40">
+                        <span class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-faint">
                             {{ ext.media }}
                         </span>
                     </div>
@@ -188,7 +188,7 @@ async function updateExtension(id: string) {
                     />
 
                     <button
-                        class="p-1.5 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-colors"
+                        class="p-1.5 rounded-lg text-faint hover:text-red-400 hover:bg-red-400/10 transition-colors"
                         :title="$t('extensions.remove', { name: ext.name })"
                         @click="uninstall(ext.id, ext.name)"
                     >
@@ -200,7 +200,7 @@ async function updateExtension(id: string) {
 
         <div
             v-else
-            class="flex flex-col items-center justify-center py-10 rounded-xl border border-dashed border-white/10 text-white/30"
+            class="flex flex-col items-center justify-center py-10 rounded-xl border border-dashed border-white/10 text-faint"
         >
             <AlertCircle :size="20" class="mb-2" />
             <span class="text-sm">{{ $t('extensions.none') }}</span>
@@ -208,12 +208,12 @@ async function updateExtension(id: string) {
 
         <!-- Repository browser -->
         <div class="space-y-3 pt-2">
-            <h3 class="text-sm font-medium text-white/60">{{ $t('extensions.browseTitle') }}</h3>
+            <h3 class="text-sm font-medium text-muted">{{ $t('extensions.browseTitle') }}</h3>
             <div class="flex gap-2">
                 <input
                     v-model="repoUrl"
                     placeholder="https://raw.githubusercontent.com/..."
-                    class="h-9 flex-1 rounded-lg bg-white/5 px-3 text-sm text-white ring-1 ring-line outline-none transition-shadow placeholder:text-white/30 focus:ring-accent/60"
+                    class="h-9 flex-1 rounded-lg bg-white/5 px-3 text-sm text-white ring-1 ring-line outline-none transition-shadow placeholder:text-faint focus:ring-accent/60"
                     @keydown.enter="browseRepo"
                 />
                 <button
@@ -246,13 +246,13 @@ async function updateExtension(id: string) {
                         v-else
                         class="w-7 h-7 rounded-md bg-white/8 shrink-0 flex items-center justify-center"
                     >
-                        <Globe :size="14" class="text-white/30" />
+                        <Globe :size="14" class="text-faint" />
                     </div>
 
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2">
                             <span class="text-sm font-medium">{{ manifest.name }}</span>
-                            <span class="text-[11px] text-white/30">{{
+                            <span class="text-[11px] text-faint">{{
                                 $t('extensions.version', { version: manifest.version })
                             }}</span>
                         </div>
@@ -265,14 +265,10 @@ async function updateExtension(id: string) {
                             >
                                 {{ accuracyLabel(manifest.accuracy) }}
                             </span>
-                            <span
-                                class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-white/40"
-                            >
+                            <span class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-faint">
                                 {{ manifest.type }}
                             </span>
-                            <span
-                                class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-white/40"
-                            >
+                            <span class="text-[11px] px-1.5 py-0.5 rounded bg-white/6 text-faint">
                                 {{ manifest.media }}
                             </span>
                         </div>

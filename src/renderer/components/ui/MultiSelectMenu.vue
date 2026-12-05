@@ -84,12 +84,12 @@ function toggle(value: string, checked: boolean) {
                         ref="searchEl"
                         v-model="query"
                         :placeholder="$t('menu.search', { name: placeholder.toLocaleLowerCase() })"
-                        class="w-full rounded-md bg-white/5 px-2.5 py-1.5 text-xs outline-none placeholder:text-white/30"
+                        class="w-full rounded-md bg-white/5 px-2.5 py-1.5 text-xs outline-none placeholder:text-faint"
                         @keydown="keepTyping"
                     />
                 </div>
                 <div class="max-h-60 overflow-y-auto py-1">
-                    <p v-if="!visible.length" class="px-4 py-2 text-xs text-white/35">
+                    <p v-if="!visible.length" class="px-4 py-2 text-xs text-faint">
                         {{ options.length ? $t('menu.noMatches') : $t('common.loading') }}
                     </p>
                     <DropdownMenuCheckboxItem
@@ -99,7 +99,7 @@ function toggle(value: string, checked: boolean) {
                         :class="[
                             'flex items-center gap-2.5 px-3 py-1.5 text-xs cursor-pointer outline-none select-none rounded-md mx-1 transition-colors',
                             'data-[highlighted]:bg-white/8',
-                            modelValue.includes(opt.value) ? 'text-white' : 'text-white/50',
+                            modelValue.includes(opt.value) ? 'text-white' : 'text-muted',
                         ]"
                         @select.prevent="toggle(opt.value, !modelValue.includes(opt.value))"
                     >
@@ -126,7 +126,7 @@ function toggle(value: string, checked: boolean) {
                     <DropdownMenuSeparator class="border-t border-white/8" />
                     <div class="py-1">
                         <DropdownMenuItem
-                            class="px-3 py-1.5 text-[11px] text-white/35 cursor-pointer outline-none select-none rounded-md mx-1 data-[highlighted]:text-white/60 transition-colors"
+                            class="px-3 py-1.5 text-[11px] text-faint cursor-pointer outline-none select-none rounded-md mx-1 data-[highlighted]:text-muted transition-colors"
                             @select="emit('update:modelValue', [])"
                         >
                             {{ $t('menu.clearAll') }}

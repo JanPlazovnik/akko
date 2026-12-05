@@ -35,10 +35,10 @@ function commit() {
             :max="max"
             :step="step ?? 1"
             :placeholder="placeholder"
-            class="w-full min-w-0 [appearance:textfield] bg-transparent text-sm tabular-nums outline-none placeholder:text-white/35 [&::-webkit-inner-spin-button]:appearance-none"
+            class="w-full min-w-0 [appearance:textfield] bg-transparent text-sm tabular-nums outline-none placeholder:text-faint [&::-webkit-inner-spin-button]:appearance-none"
             @change="commit"
             @keydown.enter="($event.target as HTMLInputElement).blur()"
         />
-        <span v-if="suffix" class="ml-2 shrink-0 text-xs text-white/40">{{ suffix }}</span>
+        <span v-if="suffix" class="ml-2 shrink-0 text-xs text-faint">{{ suffix }}</span>
     </label>
 </template>

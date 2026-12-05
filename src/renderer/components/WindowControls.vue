@@ -4,7 +4,7 @@ import { Minus, Square, X } from '@lucide/vue';
 const { minimizeWindow, maximizeWindow, closeWindow } = window.api;
 
 const BUTTON =
-    'no-drag w-11 flex items-center justify-center text-white/60 hover:text-white transition-colors';
+    'no-drag w-11 flex items-center justify-center text-muted hover:text-white transition-colors';
 </script>
 
 <template>

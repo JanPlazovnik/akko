@@ -276,19 +276,19 @@ async function pick(result: TorrentResult) {
                     </div>
 
                     <div class="flex min-w-0 flex-1 flex-col">
-                        <p class="truncate pr-8 text-xs font-medium text-white/45">
+                        <p class="truncate pr-8 text-xs font-medium text-faint">
                             {{ titles[0] }}
                         </p>
                         <DialogTitle class="truncate pr-8 font-display text-xl font-semibold">
                             {{ $t('player.episode', { episode: episode.number }) }}
                             <span
                                 v-if="episode.number !== episodeNumber"
-                                class="ml-1 text-sm font-medium text-white/40"
+                                class="ml-1 text-sm font-medium text-faint"
                             >
                                 {{ $t('picker.overall', { n: episodeNumber }) }}
                             </span>
                         </DialogTitle>
-                        <DialogDescription class="truncate text-sm text-white/55">
+                        <DialogDescription class="truncate text-sm text-muted">
                             {{ episodeTitle ?? $t('picker.choose') }}
                         </DialogDescription>
 
@@ -301,14 +301,14 @@ async function pick(result: TorrentResult) {
                                         'cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors',
                                         resolution === r
                                             ? 'bg-white text-black'
-                                            : 'text-white/55 hover:text-white',
+                                            : 'text-muted hover:text-white',
                                     ]"
                                     @click="resolution = r"
                                 >
                                     {{ $t('picker.resolution', { r }) }}
                                 </button>
                             </div>
-                            <span class="text-xs text-white/40">
+                            <span class="text-xs text-faint">
                                 {{
                                     $t('picker.counts', {
                                         results: totalResults,
@@ -317,7 +317,7 @@ async function pick(result: TorrentResult) {
                                 }}
                             </span>
                             <button
-                                class="ml-auto grid size-8 cursor-pointer place-items-center rounded-full text-white/50 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
+                                class="ml-auto grid size-8 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
                                 :title="$t('picker.searchAgain')"
                                 :disabled="searching"
                                 @click="triggerSearch()"
@@ -328,7 +328,7 @@ async function pick(result: TorrentResult) {
                     </div>
 
                     <DialogClose
-                        class="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+                        class="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full text-faint transition-colors hover:bg-white/10 hover:text-white"
                     >
                         <X :size="16" />
                     </DialogClose>
@@ -346,7 +346,7 @@ async function pick(result: TorrentResult) {
 
                     <div
                         v-else-if="listed && !sources.length"
-                        class="flex flex-col items-center gap-3 px-3 py-14 text-center text-sm text-white/45"
+                        class="flex flex-col items-center gap-3 px-3 py-14 text-center text-sm text-faint"
                     >
                         {{ $t('picker.noExtensions') }}
                         <button
@@ -364,7 +364,7 @@ async function pick(result: TorrentResult) {
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-semibold text-accent">
                                 {{ $t('picker.topPick') }}
-                                <span v-if="autoPickIn" class="font-medium text-white/50">
+                                <span v-if="autoPickIn" class="font-medium text-muted">
                                     {{ $t('picker.startsIn', { n: autoPickIn }) }}
                                 </span>
                             </p>
@@ -377,7 +377,7 @@ async function pick(result: TorrentResult) {
                                 </span>
                                 {{ parseTitle(best.title).name }}
                             </p>
-                            <p class="mt-1 text-[11px] text-white/45">
+                            <p class="mt-1 text-[11px] text-faint">
                                 {{
                                     [
                                         bestSource?.name,
@@ -421,7 +421,7 @@ async function pick(result: TorrentResult) {
                             <h3 class="text-sm font-semibold">{{ source.name }}</h3>
                             <span
                                 v-if="source.status === 'loading'"
-                                class="flex items-center gap-1.5 text-xs text-white/40"
+                                class="flex items-center gap-1.5 text-xs text-faint"
                             >
                                 <Loader2 :size="12" class="animate-spin" />
                                 {{ $t('picker.searching') }}
@@ -434,7 +434,7 @@ async function pick(result: TorrentResult) {
                                 <AlertCircle :size="12" class="shrink-0" />
                                 <span class="truncate">{{ source.error }}</span>
                             </span>
-                            <span v-else class="text-xs text-white/35">
+                            <span v-else class="text-xs text-faint">
                                 {{
                                     $t(
                                         'picker.results',
@@ -470,7 +470,7 @@ async function pick(result: TorrentResult) {
                                     </span>
                                     {{ parseTitle(result.title).name }}
                                 </p>
-                                <div class="mt-1 flex items-center gap-2 text-[11px] text-white/45">
+                                <div class="mt-1 flex items-center gap-2 text-[11px] text-faint">
                                     <span
                                         class="flex items-center gap-1.5"
                                         :title="
@@ -529,14 +529,14 @@ async function pick(result: TorrentResult) {
                             </div>
 
                             <div class="flex shrink-0 items-center gap-4 text-xs tabular-nums">
-                                <span v-if="result.size" class="w-16 text-right text-white/50">
+                                <span v-if="result.size" class="w-16 text-right text-muted">
                                     {{ formatBytes(result.size) }}
                                 </span>
                                 <span
                                     v-if="result.seeders"
                                     :class="[
                                         'flex w-12 items-center justify-end gap-1',
-                                        result.seeders >= 10 ? 'text-emerald-400' : 'text-white/50',
+                                        result.seeders >= 10 ? 'text-emerald-400' : 'text-muted',
                                     ]"
                                     :title="$t('picker.seedersTitle')"
                                 >

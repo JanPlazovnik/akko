@@ -8,7 +8,7 @@ defineEmits<{ retry: [] }>();
 
 const ICON = { running: LoaderCircle, ok: CircleCheck, warn: TriangleAlert, fail: CircleX };
 const COLOR = {
-    running: 'text-white/40',
+    running: 'text-faint',
     ok: 'text-emerald-400',
     warn: 'text-amber-400',
     fail: 'text-red-400',
@@ -24,7 +24,7 @@ const COLOR = {
         />
         <div class="min-w-0 flex-1">
             <p class="text-sm font-medium">{{ title }}</p>
-            <p v-if="detail" class="mt-0.5 text-xs leading-relaxed text-white/45">{{ detail }}</p>
+            <p v-if="detail" class="mt-0.5 text-xs leading-relaxed text-faint">{{ detail }}</p>
         </div>
         <button
             v-if="state === 'warn' || state === 'fail'"

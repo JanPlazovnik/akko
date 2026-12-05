@@ -37,7 +37,7 @@ const MIN_TAG_RANK = 60;
 const MAX_TAGS = 8;
 const PAGE_BUTTON =
     'grid h-9 min-w-9 cursor-pointer place-items-center rounded-full px-2 transition-colors disabled:cursor-default disabled:opacity-30';
-const PAGE_IDLE = 'text-white/60 hover:bg-white/8 hover:text-white disabled:hover:bg-transparent';
+const PAGE_IDLE = 'text-muted hover:bg-white/8 hover:text-white disabled:hover:bg-transparent';
 const ROUND_BUTTON =
     'grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/15 disabled:cursor-default disabled:opacity-40';
 
@@ -382,12 +382,12 @@ const formatAirDate = (date: string) =>
                         >
                             {{ accounts.titleOf(media) }}
                         </h1>
-                        <p v-if="altTitle" class="mt-1 truncate text-sm text-white/55 select-text">
+                        <p v-if="altTitle" class="mt-1 truncate text-sm text-muted select-text">
                             {{ altTitle }}
                         </p>
 
                         <div
-                            class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/65"
+                            class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted"
                         >
                             <span
                                 v-if="media.averageScore"
@@ -460,7 +460,7 @@ const formatAirDate = (date: string) =>
                             </a>
                             <button
                                 v-if="sequel"
-                                class="ml-2 flex min-w-0 cursor-pointer items-center gap-1 text-sm text-white/55 transition-colors hover:text-white"
+                                class="ml-2 flex min-w-0 cursor-pointer items-center gap-1 text-sm text-muted transition-colors hover:text-white"
                                 @click="mediaStore.viewMedia(sequel)"
                             >
                                 <span class="shrink-0">{{ $t('mediaInfo.sequel') }}</span>
@@ -471,11 +471,11 @@ const formatAirDate = (date: string) =>
                             </button>
                         </div>
 
-                        <div v-if="description" class="mt-6 max-w-3xl">
+                        <div v-if="description" class="mt-6 max-w-[34rem]">
                             <p
                                 ref="descriptionEl"
                                 :class="[
-                                    'text-sm leading-relaxed text-white/60 select-text',
+                                    'text-sm leading-relaxed text-pretty text-muted select-text',
                                     !descriptionExpanded && 'line-clamp-3',
                                 ]"
                             >
@@ -526,7 +526,7 @@ const formatAirDate = (date: string) =>
                             </template>
                             <button
                                 v-else-if="tags.spoilers.length"
-                                class="flex cursor-pointer items-center gap-1 px-1.5 text-[11px] text-white/35 transition-colors hover:text-white/60"
+                                class="flex cursor-pointer items-center gap-1 px-1.5 text-[11px] text-faint transition-colors hover:text-muted"
                                 @click="spoilersShown = true"
                             >
                                 <Eye :size="12" />
@@ -549,7 +549,7 @@ const formatAirDate = (date: string) =>
                         <h2 class="font-display text-xl font-semibold tracking-tight">
                             {{ $t('mediaInfo.episodes') }}
                         </h2>
-                        <span v-if="episodes.length" class="text-sm text-white/40">
+                        <span v-if="episodes.length" class="text-sm text-faint">
                             {{ episodes.length }}
                         </span>
                     </div>
@@ -635,18 +635,18 @@ const formatAirDate = (date: string) =>
                             <p
                                 :class="[
                                     'mt-2.5 truncate text-sm font-medium',
-                                    isWatched(ep) && 'text-white/50',
+                                    isWatched(ep) && 'text-muted',
                                 ]"
                             >
                                 {{ ep.title || $t('player.episode', { episode: ep.number }) }}
                             </p>
                             <p
                                 v-if="ep.overview"
-                                class="mt-1 line-clamp-2 text-xs leading-relaxed text-white/40"
+                                class="mt-1 line-clamp-2 text-xs leading-relaxed text-faint"
                             >
                                 {{ ep.overview }}
                             </p>
-                            <p class="mt-1.5 text-[11px] text-white/30">
+                            <p class="mt-1.5 text-[11px] text-faint">
                                 <template v-if="ep.airDate">
                                     {{
                                         $t(isUnaired(ep) ? 'mediaInfo.airs' : 'mediaInfo.aired', {
@@ -677,7 +677,7 @@ const formatAirDate = (date: string) =>
                                 <ChevronLeft :size="16" />
                             </button>
                             <template v-for="(item, k) in pageItems" :key="item ?? `gap${k}`">
-                                <span v-if="item === null" class="w-6 text-center text-white/30"
+                                <span v-if="item === null" class="w-6 text-center text-faint"
                                     >…</span
                                 >
                                 <button
@@ -712,7 +712,7 @@ const formatAirDate = (date: string) =>
                                 min="1"
                                 :max="episodes.length"
                                 :placeholder="$t('mediaInfo.goToEpisode')"
-                                class="w-full min-w-0 [appearance:textfield] bg-transparent text-sm tabular-nums outline-none placeholder:text-white/35 [&::-webkit-inner-spin-button]:appearance-none"
+                                class="w-full min-w-0 [appearance:textfield] bg-transparent text-sm tabular-nums outline-none placeholder:text-faint [&::-webkit-inner-spin-button]:appearance-none"
                                 @keydown.enter="jumpToEpisode"
                             />
                         </label>

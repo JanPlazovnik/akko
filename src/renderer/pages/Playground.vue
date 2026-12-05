@@ -253,11 +253,11 @@ async function runTest(id: string) {
 function extensionStatus(id: string): { text: string; tone: string } | null {
     const test = tests.value[id];
     const update = updates.value[id];
-    if (test === 'running') return { text: 'Testing…', tone: 'text-white/45' };
+    if (test === 'running') return { text: 'Testing…', tone: 'text-faint' };
     if (test === 'passed') return { text: 'Test passed', tone: 'text-emerald-400' };
     if (test === 'failed') return { text: 'Test failed', tone: 'text-red-400' };
     if (test) return { text: `Test failed: ${test.error}`, tone: 'text-red-400' };
-    if (update === 'checking') return { text: 'Checking for updates…', tone: 'text-white/45' };
+    if (update === 'checking') return { text: 'Checking for updates…', tone: 'text-faint' };
     if (update === 'current') return { text: 'Up to date', tone: 'text-emerald-400' };
     if (update && 'version' in update) {
         return { text: `Version ${update.version} available`, tone: 'text-amber-400' };
@@ -541,7 +541,7 @@ async function restartOnboarding() {
                         :disabled="!ext.enabled"
                     >
                         <template #badge>
-                            <span class="ml-1.5 font-mono text-xs text-white/35">
+                            <span class="ml-1.5 font-mono text-xs text-faint">
                                 {{ ext.version }}
                             </span>
                         </template>

@@ -166,7 +166,7 @@ onMounted(async () => {
                         />
                         <div
                             v-else
-                            class="grid size-10 shrink-0 place-items-center rounded-full bg-white/8 text-white/40"
+                            class="grid size-10 shrink-0 place-items-center rounded-full bg-white/8 text-faint"
                         >
                             <UserRound :size="18" />
                         </div>
@@ -174,7 +174,7 @@ onMounted(async () => {
                             <p class="truncate text-sm font-medium">
                                 {{ accounts.anilist?.name ?? $t('settings.accounts.anilist') }}
                             </p>
-                            <p class="mt-0.5 text-xs text-white/45">
+                            <p class="mt-0.5 text-xs text-faint">
                                 <template v-if="accounts.anilist && anilistExpiry">
                                     {{ $t('settings.accounts.service') }}
                                     <span v-if="anilistExpiry.expired" class="text-red-400">
@@ -346,7 +346,7 @@ onMounted(async () => {
                 >
                     <SettingRow :title="$t('settings.torrents.location')">
                         <template #description>
-                            <span class="font-mono text-[11px] break-all text-white/55">
+                            <span class="font-mono text-[11px] break-all text-muted">
                                 {{ store.downloadPath }}
                             </span>
                             <span v-if="!settings.downloadPath" class="ml-1.5">{{
@@ -507,7 +507,7 @@ onMounted(async () => {
                         :title="$t('settings.app.cache')"
                         :description="$t('settings.app.cacheDescription')"
                     >
-                        <span v-if="cacheCount !== null" class="text-xs text-white/40 tabular-nums">
+                        <span v-if="cacheCount !== null" class="text-xs text-faint tabular-nums">
                             {{ $t('settings.app.cacheEntries', { n: cacheCount }, cacheCount) }}
                         </span>
                         <button :class="BUTTON" :disabled="!cacheCount" @click="clearCache">
@@ -526,12 +526,12 @@ onMounted(async () => {
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-medium">
                                 akko {{ info.version }}
-                                <span class="ml-1 font-mono text-xs font-normal text-white/40">
+                                <span class="ml-1 font-mono text-xs font-normal text-faint">
                                     {{ info.commit }}
                                 </span>
                             </p>
                             <p
-                                class="mt-0.5 text-xs leading-relaxed text-white/45 [font-feature-settings:'calt'_0]"
+                                class="mt-0.5 text-xs leading-relaxed text-faint [font-feature-settings:'calt'_0]"
                             >
                                 {{ infoLines[1] }} · {{ infoLines[2] }}
                             </p>
@@ -539,16 +539,14 @@ onMounted(async () => {
                         <span
                             :class="[
                                 'flex shrink-0 items-center gap-1.5 text-xs transition-colors',
-                                copied
-                                    ? 'text-white/70'
-                                    : 'text-white/30 group-hover:text-white/60',
+                                copied ? 'text-white/70' : 'text-faint group-hover:text-muted',
                             ]"
                         >
                             <component :is="copied ? Check : Copy" :size="14" />
                             {{ copied ? $t('settings.about.copied') : $t('settings.about.copy') }}
                         </span>
                     </button>
-                    <p class="px-5 py-4 text-xs leading-relaxed text-white/45">
+                    <p class="px-5 py-4 text-xs leading-relaxed text-faint">
                         {{ $t('settings.about.tmdb') }}
                     </p>
                 </SettingsSection>

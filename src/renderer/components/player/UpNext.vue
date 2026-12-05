@@ -43,7 +43,7 @@ const thumbnail = computed(
                 </span>
             </div>
             <div class="p-4">
-                <p class="text-xs font-medium text-white/50">
+                <p class="text-xs font-medium text-muted">
                     {{ status }}
                 </p>
                 <p class="mt-0.5 truncate text-sm font-semibold">

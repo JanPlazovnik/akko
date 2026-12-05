@@ -127,15 +127,15 @@ onUnmounted(() => clearTimeout(hoverTimer));
                         <Star :size="11" class="fill-accent text-accent" />
                         {{ item.averageScore }}%
                     </span>
-                    <span v-if="item.averageScore" class="text-white/30">•</span>
+                    <span v-if="item.averageScore" class="text-faint">•</span>
                     <span>{{ formatLabel(item) }}</span>
                     <template v-if="airing">
-                        <span class="text-white/30">•</span>
+                        <span class="text-faint">•</span>
                         <span class="text-accent">{{ airing }}</span>
                     </template>
                 </div>
 
-                <p class="line-clamp-2 max-w-[70%] text-xs leading-relaxed text-white/60">
+                <p class="line-clamp-2 max-w-[70%] text-xs leading-relaxed text-muted">
                     {{ stripHtml(item.description) }}
                 </p>
 

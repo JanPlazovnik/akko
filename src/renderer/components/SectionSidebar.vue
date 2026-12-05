@@ -51,7 +51,7 @@ onUnmounted(() => scroller?.removeEventListener('scroll', update));
                     'block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm transition-colors',
                     active === section.id
                         ? 'bg-white/8 font-medium text-white'
-                        : 'text-white/50 hover:text-white',
+                        : 'text-muted hover:text-white',
                 ]"
                 @click="scrollTo(section.id)"
             >

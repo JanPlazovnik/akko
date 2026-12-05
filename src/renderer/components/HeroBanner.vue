@@ -148,7 +148,7 @@ function go(index: number) {
                     {{ seenLabel }}
                 </button>
 
-                <p class="line-clamp-3 max-w-xl text-sm leading-relaxed text-white/60">
+                <p class="line-clamp-3 max-w-xl text-sm leading-relaxed text-muted">
                     {{ stripHtml(current.description) }}
                 </p>
 

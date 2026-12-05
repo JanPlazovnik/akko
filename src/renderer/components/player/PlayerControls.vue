@@ -118,7 +118,7 @@ function onSliderPointer(event: PointerEvent) {
                         <ChevronLeft :size="24" />
                     </button>
                     <div class="mt-3 min-w-0 flex-1">
-                        <p class="truncate text-xs font-medium text-white/60">{{ player.title }}</p>
+                        <p class="truncate text-xs font-medium text-muted">{{ player.title }}</p>
                         <h1 class="truncate font-display text-xl font-semibold">
                             <EpisodeLabel />
                         </h1>
@@ -181,7 +181,7 @@ function onSliderPointer(event: PointerEvent) {
                     <div class="rounded-md bg-black/85 px-2 py-1 text-center text-xs">
                         <span
                             v-if="hoverChapter"
-                            class="block max-w-48 truncate font-medium text-white/60"
+                            class="block max-w-48 truncate font-medium text-muted"
                         >
                             {{ hoverChapter }}
                         </span>
@@ -259,8 +259,8 @@ function onSliderPointer(event: PointerEvent) {
 
                 <div class="ml-3 text-sm text-white/85 tabular-nums">
                     <media-time type="current" />
-                    <span class="mx-1 text-white/35">/</span>
-                    <media-time type="duration" class="text-white/50" />
+                    <span class="mx-1 text-faint">/</span>
+                    <media-time type="duration" class="text-muted" />
                 </div>
 
                 <AudioNotice class="ml-5" />

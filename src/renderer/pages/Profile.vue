@@ -136,7 +136,7 @@ const name = computed(
             class="flex flex-col items-center gap-3 px-8 py-24 text-center"
         >
             <p class="font-display text-xl font-semibold">{{ $t('library.connectTitle') }}</p>
-            <p class="max-w-sm text-sm text-white/45">{{ $t('library.connectBody') }}</p>
+            <p class="max-w-sm text-sm text-faint">{{ $t('library.connectBody') }}</p>
             <RouterLink
                 to="/settings"
                 class="mt-2 inline-flex h-9 items-center rounded-lg bg-white/8 px-3 text-sm font-medium transition-colors hover:bg-white/14"
@@ -175,7 +175,7 @@ const name = computed(
                         >
                             {{ name }}
                         </h1>
-                        <div class="mt-1.5 flex items-center gap-3 text-sm text-white/45">
+                        <div class="mt-1.5 flex items-center gap-3 text-sm text-faint">
                             <span
                                 v-if="relation"
                                 class="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent"
@@ -198,7 +198,7 @@ const name = computed(
 
                 <p v-if="error && !profile" class="mt-8 text-sm">
                     <span class="text-red-400">{{ $t('profile.loadFailed') }}</span>
-                    <span class="text-white/45"> {{ error }}</span>
+                    <span class="text-faint"> {{ error }}</span>
                 </p>
 
                 <div v-else class="mt-9 flex flex-col gap-8">
@@ -217,14 +217,14 @@ const name = computed(
                             <dd class="font-display text-3xl font-semibold tabular-nums">
                                 {{ stat.value }}
                             </dd>
-                            <dt class="mt-0.5 text-xs font-medium text-white/55">
+                            <dt class="mt-0.5 text-xs font-medium text-muted">
                                 {{ stat.label }}
                             </dt>
                         </div>
                     </dl>
 
                     <div v-if="genres.length">
-                        <h2 class="mb-3 text-xs font-medium text-white/55">
+                        <h2 class="mb-3 text-xs font-medium text-muted">
                             {{ $t('profile.topGenres') }}
                         </h2>
                         <ul class="grid grid-cols-2 gap-x-6 gap-y-1.5 lg:grid-cols-3">
@@ -240,7 +240,7 @@ const name = computed(
                                     <span class="relative text-white/80 group-hover:text-white">
                                         {{ genreLabel(g.genre) }}
                                     </span>
-                                    <span class="relative text-xs text-white/40 tabular-nums">
+                                    <span class="relative text-xs text-faint tabular-nums">
                                         {{ number(g.count) }}
                                     </span>
                                 </RouterLink>
