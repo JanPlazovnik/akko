@@ -459,10 +459,18 @@
         "goToEpisode": "Go to episode",
         "related": "Related",
         "moreLikeThis": "More like this",
-        "following": "People you follow",
+        "followingCount": "{n} person you follow | {n} people you follow",
+        "followingStatus": {
+            "CURRENT": "{n} watching",
+            "REPEATING": "{n} rewatching",
+            "COMPLETED": "{n} completed",
+            "PAUSED": "{n} paused",
+            "DROPPED": "{n} dropped",
+            "PLANNING": "{n} planning"
+        },
+        "averageScore": "Average score from {n} person | Average score from {n} people",
         "mutual": "Follows you back",
-        "scoreOutOf": "{score} out of {max}",
-        "moreFollowing": "+{n} more"
+        "scoreOutOf": "{score} out of {max}"
     },
     "dashboard": {
         "continue": "Continue watching",
