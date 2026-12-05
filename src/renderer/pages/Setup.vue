@@ -126,14 +126,19 @@ const blocker = computed(() => {
     if (current.value === 'storage' && !folder.value?.writable) {
         return folder.value ? t('setup.blockers.folder') : '';
     }
-    if (current.value === 'sources' && !extensions.installed.some((e) => e.enabled)) {
-        return t('setup.blockers.sources');
-    }
     return null;
 });
 
+const skippingSources = computed(
+    () => current.value === 'sources' && !extensions.installed.some((e) => e.enabled)
+);
+const footerNote = computed(
+    () => blocker.value || (skippingSources.value && t('setup.sourcesLater'))
+);
+
 const primaryLabel = computed(() => {
     if (step.value === 0) return t('setup.getStarted');
+    if (skippingSources.value) return t('setup.skipSources');
     return isLast.value ? t('setup.finish') : t('common.continue');
 });
 
@@ -291,12 +296,12 @@ async function next() {
                         <ArrowLeft :size="15" />
                         {{ $t('common.back') }}
                     </button>
-                    <p v-if="blocker" class="ml-auto text-xs text-faint">{{ blocker }}</p>
+                    <p v-if="footerNote" class="ml-auto text-xs text-faint">{{ footerNote }}</p>
                     <button
                         :disabled="blocker !== null"
                         :class="[
                             'inline-flex h-9 cursor-pointer items-center rounded-lg bg-accent px-4 text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-default disabled:opacity-30',
-                            !blocker && 'ml-auto',
+                            !footerNote && 'ml-auto',
                         ]"
                         @click="next"
                     >

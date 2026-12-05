@@ -358,8 +358,10 @@
         "update": "Update",
         "enable": "Enable {name}",
         "remove": "Remove {name}",
-        "none": "No extensions yet",
-        "browseTitle": "Browse repository",
+        "none": "No extensions installed",
+        "noneDetail": "Extensions search torrent sites for releases. They run sandboxed, with no access to your files or the rest of akko. Paste a repository link below to add some.",
+        "browseTitle": "Add from a repository",
+        "repoUrl": "Repository link (https://…)",
         "fetching": "Fetching…",
         "browse": "Browse",
         "installing": "Installing…",
@@ -377,8 +379,9 @@
         "resolution": "{r}p",
         "counts": "{results} results · {sources} sources",
         "searchAgain": "Search again",
-        "noExtensions": "You don't have any extensions turned on.",
-        "manageExtensions": "Manage extensions",
+        "noExtensions": "No sources turned on",
+        "noExtensionsDetail": "Sources are extensions that search for releases of this episode. Add one or turn one on in Settings.",
+        "manageExtensions": "Open extension settings",
         "topPick": "Top pick",
         "startsIn": "· starts in {n}s",
         "seeders": "{n} seeders",
@@ -605,11 +608,12 @@
             "failedDetail": "Episodes may still load through trackers. If streams never start, a firewall, VPN or your network may be blocking BitTorrent."
         },
         "blockers": {
-            "folder": "Choose a folder akko can write to",
-            "sources": "Install or enable at least one source to finish"
+            "folder": "Choose a folder akko can write to"
         },
         "getStarted": "Get started",
         "finish": "Finish setup",
+        "skipSources": "Skip for now",
+        "sourcesLater": "Browsing works without sources. Add them later under Settings → Extensions.",
         "welcome": {
             "title": "Welcome to akko",
             "body": "akko streams episodes straight from BitTorrent and plays them while they download. Three things need setting up before you start watching."
@@ -624,7 +628,7 @@
         },
         "sources": {
             "title": "Add a source",
-            "body": "akko doesn't host anything itself. Sources are extensions that search torrent sites for releases of an episode. Paste a repository link to browse and install them."
+            "body": "akko doesn't host anything itself. Sources are extensions that search torrent sites for releases of an episode. Extension authors share a repository link, a URL to the list of extensions they publish. Paste one to browse and install them."
         }
     },
     "accounts": {

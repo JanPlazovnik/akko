@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { Check, Copy, FolderOpen, RotateCcw, UserRound } from '@lucide/vue';
 import { LOG_LEVELS, TITLE_LANGUAGES, type AppInfo, type AppSettings } from '@shared/ipc/api';
 import { useSettingsStore } from '../stores/settings';
@@ -141,6 +142,17 @@ onMounted(async () => {
     window.api.appInfo().then((value) => (info.value = value));
     await Promise.all([store.load(), accounts.load()]);
 });
+
+const route = useRoute();
+watch(
+    [() => route.query.section, settings],
+    async ([section, loaded]) => {
+        if (typeof section !== 'string' || !loaded) return;
+        await nextTick();
+        document.getElementById(section)?.scrollIntoView({ block: 'start' });
+    },
+    { immediate: true }
+);
 </script>
 
 <template>

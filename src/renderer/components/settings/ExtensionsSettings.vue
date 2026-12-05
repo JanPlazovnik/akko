@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { Download, RefreshCw, Trash2, AlertCircle, Globe } from '@lucide/vue';
+import { Download, RefreshCw, Trash2, Globe, Puzzle } from '@lucide/vue';
 import { toast } from '../../lib/toast';
 import { useExtensionStore } from '../../stores/extensions';
 import Toggle from '../ui/Toggle.vue';
@@ -200,10 +200,13 @@ async function updateExtension(id: string) {
 
         <div
             v-else
-            class="flex flex-col items-center justify-center py-10 rounded-xl border border-dashed border-white/10 text-faint"
+            class="flex items-start gap-3.5 rounded-xl bg-raised/60 px-5 py-4 ring-1 ring-line"
         >
-            <AlertCircle :size="20" class="mb-2" />
-            <span class="text-sm">{{ $t('extensions.none') }}</span>
+            <Puzzle :size="18" class="mt-0.5 shrink-0 text-faint" />
+            <div>
+                <p class="text-sm font-medium">{{ $t('extensions.none') }}</p>
+                <p class="mt-1 text-sm text-muted">{{ $t('extensions.noneDetail') }}</p>
+            </div>
         </div>
 
         <!-- Repository browser -->
@@ -212,7 +215,8 @@ async function updateExtension(id: string) {
             <div class="flex gap-2">
                 <input
                     v-model="repoUrl"
-                    placeholder="https://raw.githubusercontent.com/..."
+                    :aria-label="$t('extensions.repoUrl')"
+                    :placeholder="$t('extensions.repoUrl')"
                     class="h-9 flex-1 rounded-lg bg-white/5 px-3 text-sm text-white ring-1 ring-line outline-none transition-shadow placeholder:text-faint focus:ring-accent/60"
                     @keydown.enter="browseRepo"
                 />

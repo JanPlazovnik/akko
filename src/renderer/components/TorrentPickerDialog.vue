@@ -75,6 +75,7 @@ const ACCURACY_DOT: Record<TorrentResult['accuracy'], string> = {
 const sources = ref<Source[]>([]);
 const listError = ref<string | null>(null);
 const listed = ref(false);
+const noSources = computed(() => listed.value && !sources.value.length);
 const resolution = ref<(typeof RESOLUTIONS)[number]>('1080');
 const selecting = ref(false);
 let searchId = 0;
@@ -227,7 +228,7 @@ watch(resolution, () => {
 
 function manageExtensions() {
     emit('update:open', false);
-    void router.push('/settings');
+    void router.push({ path: '/settings', query: { section: 'extensions' } });
 }
 
 async function pick(result: TorrentResult) {
@@ -292,7 +293,7 @@ async function pick(result: TorrentResult) {
                             {{ episodeTitle ?? $t('picker.choose') }}
                         </DialogDescription>
 
-                        <div class="mt-auto flex items-center gap-3 pt-3">
+                        <div v-if="!noSources" class="mt-auto flex items-center gap-3 pt-3">
                             <div class="flex rounded-full bg-raised p-0.5">
                                 <button
                                     v-for="r in RESOLUTIONS"
@@ -345,12 +346,15 @@ async function pick(result: TorrentResult) {
                     </p>
 
                     <div
-                        v-else-if="listed && !sources.length"
-                        class="flex flex-col items-center gap-3 px-3 py-14 text-center text-sm text-faint"
+                        v-else-if="noSources"
+                        class="flex flex-col items-center px-3 py-14 text-center"
                     >
-                        {{ $t('picker.noExtensions') }}
+                        <p class="text-sm font-medium">{{ $t('picker.noExtensions') }}</p>
+                        <p class="mt-1 max-w-sm text-sm text-muted">
+                            {{ $t('picker.noExtensionsDetail') }}
+                        </p>
                         <button
-                            class="cursor-pointer rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                            class="mt-5 cursor-pointer rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
                             @click="manageExtensions"
                         >
                             {{ $t('picker.manageExtensions') }}
