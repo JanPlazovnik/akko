@@ -255,7 +255,10 @@ function isWatched(ep: Episode): boolean {
 }
 
 // The router reuses this page when only the id changes, so load on every id
+const loadError = ref<{ missing: boolean; detail?: string } | null>(null);
+
 async function load(id: number) {
+    loadError.value = null;
     selectedEpisode.value = null;
     chosenPage.value = null;
     dialogOpen.value = false;
@@ -271,11 +274,17 @@ async function load(id: number) {
         const details = mediaStore.fetchMedia(id);
         if (media.value) details.catch(() => undefined);
         const loadedMedia = media.value ?? (await details);
-        if (loadedMedia?.status !== 'NOT_YET_RELEASED') {
+        if (!loadedMedia) {
+            loadError.value = { missing: true };
+            return;
+        }
+        if (loadedMedia.status !== 'NOT_YET_RELEASED') {
             await mediaStore.fetchEpisodes(id);
         }
     } catch (err) {
-        toast.error(err instanceof Error ? err.message : t('mediaInfo.loadFailed'));
+        if (media.value)
+            toast.error(err instanceof Error ? err.message : t('mediaInfo.loadFailed'));
+        else loadError.value = { missing: false, detail: err instanceof Error ? err.message : '' };
     } finally {
         loadingBar.finish();
     }
@@ -735,6 +744,37 @@ const formatAirDate = (date: string) =>
                 />
             </div>
         </template>
+
+        <div v-else-if="loadError" class="flex flex-col items-center px-10 py-40 text-center">
+            <p class="font-display text-xl font-semibold">
+                {{ loadError.missing ? $t('mediaInfo.notFound') : $t('mediaInfo.loadFailed') }}
+            </p>
+            <p class="mt-1 max-w-md text-sm text-muted">
+                {{
+                    loadError.missing
+                        ? $t('mediaInfo.notFoundHint')
+                        : $t('mediaInfo.loadFailedHint')
+                }}
+            </p>
+            <p v-if="loadError.detail" class="mt-3 max-w-md text-xs text-faint select-text">
+                {{ loadError.detail }}
+            </p>
+            <div class="mt-6 flex gap-2">
+                <button
+                    class="h-9 cursor-pointer rounded-lg bg-white/10 px-4 text-sm font-medium transition-colors hover:bg-white/15"
+                    @click="$router.back()"
+                >
+                    {{ $t('common.back') }}
+                </button>
+                <button
+                    v-if="!loadError.missing"
+                    class="h-9 cursor-pointer rounded-lg bg-accent px-4 text-sm font-semibold text-black transition hover:brightness-110"
+                    @click="load(routeMediaId)"
+                >
+                    {{ $t('search.tryAgain') }}
+                </button>
+            </div>
+        </div>
 
         <template v-else>
             <div class="h-[340px] animate-pulse bg-raised/60" />

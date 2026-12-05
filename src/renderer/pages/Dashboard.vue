@@ -16,16 +16,18 @@ const mediaStore = useMediaStore();
 const loadingBar = useLoadingStore();
 const progress = useProgressStore();
 
-onMounted(async () => {
+async function load() {
     loadingBar.start();
     await mediaStore.fetchDashboard();
     loadingBar.finish();
-});
+}
+onMounted(load);
 useRevalidate(mediaStore.fetchDashboard, DASHBOARD_REFRESH_MS);
 
+// With nothing cached the page shows the error itself
 watch(
     () => mediaStore.dashboardError,
-    (err) => err && toast.error(err.message)
+    (err) => err && trending.value.length && toast.error(err.message)
 );
 
 const nonNull = <T,>(arr: (T | null)[] | null | undefined) =>
@@ -66,6 +68,25 @@ async function play(item: ContinueItem) {
                     />
                 </div>
             </div>
+        </template>
+        <template v-else-if="mediaStore.dashboardError && !trending.length">
+            <div class="flex flex-col items-center px-10 pt-32 pb-16 text-center">
+                <p class="font-display text-xl font-semibold">{{ $t('dashboard.offline') }}</p>
+                <p class="mt-1 max-w-md text-sm text-muted">{{ $t('dashboard.offlineHint') }}</p>
+                <button
+                    class="mt-6 h-9 cursor-pointer rounded-lg bg-accent px-4 text-sm font-semibold text-black transition hover:brightness-110"
+                    @click="load"
+                >
+                    {{ $t('search.tryAgain') }}
+                </button>
+            </div>
+            <MediaRow
+                v-if="continueWatching.length"
+                :title="$t('dashboard.continue')"
+                :items="continueWatching"
+                :continue-items="continueById"
+                @play="play"
+            />
         </template>
         <template v-else>
             <HeroBanner :items="trending.slice(0, 6)" />

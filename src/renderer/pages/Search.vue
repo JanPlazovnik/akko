@@ -301,6 +301,27 @@ onUnmounted(() => scrollObserver?.disconnect());
                 </div>
             </div>
 
+            <div
+                v-if="!loading && !failed && !results.length && !hasNextPage"
+                class="flex flex-col items-center py-24 text-center"
+            >
+                <p class="font-medium">
+                    {{
+                        filters.search
+                            ? $t('search.noResultsFor', { query: filters.search })
+                            : $t('search.noResults')
+                    }}
+                </p>
+                <p class="mt-1 text-sm text-muted">{{ $t('search.noResultsHint') }}</p>
+                <button
+                    v-if="hasActiveFilters"
+                    class="mt-5 h-8 cursor-pointer rounded-full bg-white/10 px-4 text-xs font-medium transition-colors hover:bg-white/20"
+                    @click="clearFilters"
+                >
+                    {{ $t('search.clearFilters') }}
+                </button>
+            </div>
+
             <div ref="sentinel" class="h-4 mt-2" />
             <div v-if="failed && !loading" class="flex justify-center pb-4">
                 <button

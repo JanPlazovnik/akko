@@ -420,7 +420,11 @@
             "tags": "Tags"
         },
         "tryAgain": "Try again",
-        "end": "That's everything"
+        "end": "That's everything",
+        "noResults": "Nothing matches these filters",
+        "noResultsFor": "Nothing matches “{query}”",
+        "noResultsHint": "Try another spelling or fewer filters.",
+        "clearFilters": "Clear filters"
     },
     "mediaInfo": {
         "notAvailable": "Not available yet",
@@ -431,6 +435,9 @@
         "airsSoon": "Episode {episode} airs soon",
         "pageRange": "{from} to {to}",
         "loadFailed": "Couldn't load this anime",
+        "notFound": "This anime isn't on AniList",
+        "notFoundHint": "It may have been removed or merged into another entry.",
+        "loadFailedHint": "AniList didn't respond and there's no saved copy yet. Check your connection and try again.",
         "reconnectToEdit": "Reconnect AniList in Settings to edit your list",
         "editEntry": "Edit list entry",
         "addToList": "Add to list",
@@ -461,7 +468,9 @@
         "continue": "Continue watching",
         "trending": "Trending now",
         "season": "Airing this season",
-        "popular": "All-time popular"
+        "popular": "All-time popular",
+        "offline": "Couldn't reach AniList",
+        "offlineHint": "Home needs AniList the first time it loads. Check your connection and try again."
     },
     "settings": {
         "torrents": {
