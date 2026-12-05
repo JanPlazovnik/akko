@@ -57,8 +57,8 @@ function onSearchKeydown(event: KeyboardEvent) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-    const target = event.target as HTMLElement | null;
-    const typing = target?.closest('input, textarea, [contenteditable]');
+    const target = event.target;
+    const typing = target instanceof Element && target.closest('input, textarea, [contenteditable]');
     if ((event.ctrlKey && event.key.toLowerCase() === 'k') || (event.key === '/' && !typing)) {
         event.preventDefault();
         searchInput.value?.focus();
