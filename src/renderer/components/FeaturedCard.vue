@@ -157,16 +157,16 @@ onUnmounted(() => clearTimeout(hoverTimer));
         >
             <span
                 v-if="item.averageScore"
-                class="flex items-center gap-1 rounded-md bg-black/65 px-1.5 py-0.5 text-[11px] font-semibold backdrop-blur-sm"
+                class="flex items-center gap-1 rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-semibold"
             >
-                <Star :size="10" class="fill-accent text-accent" />
+                <Star :size="10" class="fill-white/80 text-white/80" />
                 {{ item.averageScore }}
             </span>
         </div>
         <span
             v-if="airing"
             :class="[
-                'absolute bottom-2 left-2 rounded-md bg-black/65 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm transition-opacity duration-200',
+                'absolute bottom-2 left-2 rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium transition-opacity duration-200',
                 expanded && 'opacity-0',
             ]"
         >

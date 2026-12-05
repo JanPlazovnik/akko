@@ -217,18 +217,14 @@ const name = computed(
                             <dd class="font-display text-3xl font-semibold tabular-nums">
                                 {{ stat.value }}
                             </dd>
-                            <dt
-                                class="mt-0.5 text-[11px] font-semibold tracking-wider text-white/40 uppercase"
-                            >
+                            <dt class="mt-0.5 text-xs font-medium text-white/55">
                                 {{ stat.label }}
                             </dt>
                         </div>
                     </dl>
 
                     <div v-if="genres.length">
-                        <h2
-                            class="mb-3 text-[11px] font-semibold tracking-wider text-white/40 uppercase"
-                        >
+                        <h2 class="mb-3 text-xs font-medium text-white/55">
                             {{ $t('profile.topGenres') }}
                         </h2>
                         <ul class="grid grid-cols-2 gap-x-6 gap-y-1.5 lg:grid-cols-3">

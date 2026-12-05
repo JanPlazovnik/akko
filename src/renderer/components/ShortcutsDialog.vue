@@ -51,9 +51,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown));
 
                 <div class="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
                     <section v-for="group in SHORTCUT_GROUPS" :key="group.title" class="mt-5">
-                        <h3
-                            class="text-[11px] font-semibold tracking-wider text-white/40 uppercase"
-                        >
+                        <h3 class="text-xs font-medium text-white/55">
                             {{ $t(`shortcuts.groups.${group.title}`) }}
                         </h3>
                         <ul class="mt-2 divide-y divide-line">

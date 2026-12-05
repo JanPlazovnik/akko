@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { ArrowLeft, Check, FolderDown, Puzzle, Radar, RotateCcw } from '@lucide/vue';
+import { ArrowLeft, Check, RotateCcw } from '@lucide/vue';
 import { HEALTHY_DHT_NODES, type FolderCheck, type NetworkCheck } from '@shared/ipc/api';
 import { useSettingsStore } from '../stores/settings';
 import { useExtensionStore } from '../stores/extensions';
@@ -17,11 +17,7 @@ import { t } from '../i18n';
 
 const STEPS = ['welcome', 'storage', 'network', 'sources'] as const;
 
-const INTRO = [
-    { icon: FolderDown, id: 'storage' },
-    { icon: Radar, id: 'network' },
-    { icon: Puzzle, id: 'sources' },
-] as const;
+const INTRO = ['storage', 'network', 'sources'] as const;
 
 const LOW_SPACE_BYTES = 10e9;
 
@@ -162,10 +158,7 @@ async function next() {
 
         <div class="mx-2 mb-2 flex min-h-0 flex-1 rounded-xl bg-surface ring-1 ring-line">
             <aside class="w-60 shrink-0 border-r border-line px-6 py-8">
-                <p class="text-xs font-medium tracking-wider text-white/40 uppercase">
-                    {{ $t('setup.title') }}
-                </p>
-                <ol class="mt-5 space-y-1">
+                <ol class="space-y-1" :aria-label="$t('setup.title')">
                     <li
                         v-for="(item, i) in STEPS"
                         :key="item"
@@ -196,26 +189,27 @@ async function next() {
                 <div class="min-h-0 flex-1 overflow-auto px-10 py-10">
                     <div class="max-w-2xl">
                         <template v-if="current === 'welcome'">
-                            <h1 class="font-display text-3xl font-semibold tracking-tight">
+                            <LogoMark class="size-20 text-white" />
+                            <h1 class="mt-8 font-display text-3xl font-semibold tracking-tight">
                                 {{ $t('setup.welcome.title') }}
                             </h1>
-                            <p class="mt-3 max-w-lg leading-relaxed text-white/60">
+                            <p class="mt-3 max-w-lg leading-relaxed text-white/65">
                                 {{ $t('setup.welcome.body') }}
                             </p>
-                            <ul class="mt-8 space-y-4">
+                            <ol class="mt-10 max-w-lg divide-y divide-line border-y border-line">
                                 <li
                                     v-for="item in INTRO"
-                                    :key="item.id"
-                                    class="flex items-center gap-4 text-sm text-white/80"
+                                    :key="item"
+                                    class="flex items-baseline gap-5 py-3.5 text-sm"
                                 >
-                                    <span
-                                        class="grid size-9 shrink-0 place-items-center rounded-lg bg-white/6 text-accent"
-                                    >
-                                        <component :is="item.icon" :size="17" />
+                                    <span class="w-24 shrink-0 font-medium text-white">
+                                        {{ $t(`setup.steps.${item}`) }}
                                     </span>
-                                    {{ $t(`setup.intro.${item.id}`) }}
+                                    <span class="text-white/65">{{
+                                        $t(`setup.intro.${item}`)
+                                    }}</span>
                                 </li>
-                            </ul>
+                            </ol>
                         </template>
 
                         <template v-else-if="current === 'storage'">
@@ -303,7 +297,7 @@ async function next() {
                     <button
                         :disabled="blocker !== null"
                         :class="[
-                            'inline-flex h-9 cursor-pointer items-center rounded-lg bg-white px-4 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-30',
+                            'inline-flex h-9 cursor-pointer items-center rounded-lg bg-accent px-4 text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-default disabled:opacity-30',
                             !blocker && 'ml-auto',
                         ]"
                         @click="next"

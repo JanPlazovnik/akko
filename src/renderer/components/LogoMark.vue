@@ -27,7 +27,7 @@ const SPARKLE = 'M0-1.8Q.2-.2 1.8 0 .2.2 0 1.8-.2.2-1.8 0-.2-.2 0-1.8Z';
         </defs>
         <path fill="currentColor" :d="CONE" />
         <path
-            :fill="holiday ? BAND_COLORS[holiday] : '#b9a6ff'"
+            :fill="holiday ? BAND_COLORS[holiday] : '#a99c86'"
             clip-path="url(#akko-hat-cone)"
             :class="holiday === 'HALLOWEEN' && 'drop-shadow-[0_0_1.5px_#fb923c]'"
             d="M4 13.1Q12 15 20 13.1V15.5Q12 17.4 4 15.5Z"

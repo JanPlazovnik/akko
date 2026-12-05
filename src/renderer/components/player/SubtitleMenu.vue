@@ -54,9 +54,7 @@ function select(id: string) {
                 class="absolute right-0 bottom-full mb-3 w-64 origin-bottom-right rounded-xl border border-line bg-raised/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
                 @keydown.esc="open = false"
             >
-                <p
-                    class="px-3 pt-1.5 pb-2 text-[11px] font-semibold tracking-wider text-white/40 uppercase"
-                >
+                <p class="px-3 pt-1.5 pb-2 text-xs font-medium text-white/55">
                     {{ $t('player.subtitles') }}
                 </p>
                 <div ref="list" class="max-h-[min(60vh,28rem)] overflow-y-auto">

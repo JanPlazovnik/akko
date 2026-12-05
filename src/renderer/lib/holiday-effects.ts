@@ -116,7 +116,7 @@ export function firework(x: number, y: number) {
         ['#fde68a', '#fcd34d', '#fff7d6'],
         ['#f9a8d4', '#f472b6', '#fde68a'],
         ['#a5f3fc', '#67e8f9', '#ffffff'],
-        ['#d9ceff', '#b9a6ff', '#fde68a'],
+        ['#fff7ea', '#ece4d6', '#fde68a'],
     ]);
     const sparks = 44;
     for (let i = 0; i < sparks; i++) {

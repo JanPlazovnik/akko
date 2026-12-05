@@ -18,8 +18,8 @@ defineEmits<{ 'update:modelValue': [value: boolean] }>();
     >
         <span
             :class="[
-                'absolute top-0.5 size-4 rounded-full bg-white shadow transition-[left]',
-                modelValue ? 'left-[calc(100%-1.125rem)]' : 'left-0.5',
+                'absolute top-0.5 size-4 rounded-full shadow transition-[left,background-color]',
+                modelValue ? 'left-[calc(100%-1.125rem)] bg-canvas' : 'left-0.5 bg-white',
             ]"
         />
     </button>

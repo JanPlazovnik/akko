@@ -96,12 +96,6 @@ function go(index: number) {
                 :key="current.id"
                 class="relative z-10 flex h-full max-w-2xl flex-col justify-end gap-4 px-10 pb-14"
             >
-                <p
-                    class="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent uppercase"
-                >
-                    {{ $t('hero.trending', { rank: heroIndex + 1 }) }}
-                </p>
-
                 <h2 v-if="logo">
                     <img
                         :src="logo"
@@ -126,6 +120,8 @@ function go(index: number) {
                         <Star :size="14" class="fill-accent text-accent" />
                         {{ current.averageScore }}%
                     </span>
+                    <span v-if="current.averageScore" class="text-white/25">•</span>
+                    <span>{{ $t('hero.trending', { rank: heroIndex + 1 }) }}</span>
                     <template v-for="part in mediaMeta(current)" :key="part">
                         <span class="text-white/25">•</span>
                         <span>{{ part }}</span>

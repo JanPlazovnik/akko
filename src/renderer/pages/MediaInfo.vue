@@ -57,6 +57,13 @@ const progress = useProgressStore();
 
 const routeMediaId = computed(() => Number(route.params.id));
 const media = computed(() => mediaStore.mediaFor(routeMediaId.value));
+// The romaji title when it isn't the one shown, otherwise the native one
+const altTitle = computed(() => {
+    const title = media.value?.title;
+    if (!title) return null;
+    const shown = accounts.titleOf(media.value!);
+    return title.romaji && title.romaji !== shown ? title.romaji : title.native;
+});
 const episodes = computed(() => mediaStore.episodesFor(routeMediaId.value));
 const episodesLoading = computed(() => mediaStore.episodesLoadingFor(routeMediaId.value));
 const mappings = computed(() => mediaStore.mappingsFor(routeMediaId.value));
@@ -369,17 +376,15 @@ const formatAirDate = (date: string) =>
                     </div>
 
                     <div class="flex min-w-0 flex-1 flex-col justify-end pt-28">
-                        <p
-                            class="truncate text-xs font-semibold tracking-wider text-white/45 uppercase"
-                        >
-                            {{ media.title?.romaji }}
-                        </p>
                         <h1
                             ref="titleEl"
-                            class="mt-1 font-display text-4xl leading-tight font-bold tracking-tight text-balance select-text"
+                            class="font-display text-4xl leading-tight font-bold tracking-tight text-balance select-text"
                         >
                             {{ accounts.titleOf(media) }}
                         </h1>
+                        <p v-if="altTitle" class="mt-1 truncate text-sm text-white/55 select-text">
+                            {{ altTitle }}
+                        </p>
 
                         <div
                             class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/65"

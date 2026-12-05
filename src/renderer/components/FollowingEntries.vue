@@ -28,7 +28,7 @@ const scoreMax = computed(() => accounts.scoreScale().max);
 
 <template>
     <div v-if="entries.length" class="mt-6">
-        <h2 class="mb-2 text-[11px] font-semibold tracking-wider text-white/40 uppercase">
+        <h2 class="mb-2 text-xs font-medium text-white/55">
             {{ $t('mediaInfo.following') }}
         </h2>
         <div class="flex flex-wrap items-center gap-2">

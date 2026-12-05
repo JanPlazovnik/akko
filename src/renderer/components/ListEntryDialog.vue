@@ -169,7 +169,7 @@ async function remove() {
                         {{ $t('common.cancel') }}
                     </button>
                     <button
-                        :class="[BUTTON, 'bg-white text-black hover:bg-white/85']"
+                        :class="[BUTTON, 'bg-accent text-black hover:brightness-110']"
                         :disabled="saving"
                         @click="save"
                     >
