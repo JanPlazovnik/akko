@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, inject, watch } from 'vue';
-import { Play, Star } from '@lucide/vue';
+import { ArrowRight, Play, Star } from '@lucide/vue';
 import type { Media } from '@shared/graphql/queries';
 import { useMediaStore } from '../stores/media';
 import { useListStore } from '../stores/list';
@@ -21,7 +21,6 @@ const isScrolling = inject<ReturnType<typeof ref<boolean>>>('rowScrolling', ref(
 
 const props = defineProps<{
     item: Media;
-    actionLabel?: string;
     continueItem?: ContinueItem;
     label?: string;
 }>();
@@ -64,7 +63,7 @@ const newEpisode = computed(
 );
 const playLabel = computed(() => {
     const item = props.continueItem;
-    if (!item) return props.actionLabel ?? t('common.watchNow');
+    if (!item) return t('common.viewShow');
     if (single.value) return item.record ? t('common.resume') : t('common.watch');
     const key = item.record ? 'mediaCard.resumeEpisode' : 'mediaCard.watchEpisode';
     return t(key, { episode: item.episode });
@@ -200,8 +199,9 @@ function navigate() {
                             class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-black transition hover:brightness-110"
                             @click.stop="play()"
                         >
-                            <Play :size="12" fill="currentColor" />
+                            <Play v-if="continueItem" :size="12" fill="currentColor" />
                             {{ playLabel }}
+                            <ArrowRight v-if="!continueItem" :size="12" />
                         </button>
                         <!-- Tags that don't fit wrap onto a hidden second line -->
                         <div class="flex h-6 min-w-0 flex-wrap gap-2 overflow-hidden">

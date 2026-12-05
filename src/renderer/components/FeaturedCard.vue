@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, onUnmounted, ref } from 'vue';
-import { Play, Star } from '@lucide/vue';
+import { ArrowRight, Star } from '@lucide/vue';
 import type { Media } from '@shared/graphql/queries';
 import { useMediaStore } from '../stores/media';
 import { useAccountsStore } from '../stores/accounts';
@@ -143,8 +143,8 @@ onUnmounted(() => clearTimeout(hoverTimer));
                     class="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold text-black transition hover:brightness-110"
                     @click.stop="mediaStore.viewMedia(item)"
                 >
-                    <Play :size="12" fill="currentColor" />
-                    {{ $t('common.watchNow') }}
+                    {{ $t('common.viewShow') }}
+                    <ArrowRight :size="12" />
                 </button>
             </div>
         </div>
@@ -163,14 +163,14 @@ onUnmounted(() => clearTimeout(hoverTimer));
                 {{ item.averageScore }}
             </span>
         </div>
-        <span
-            v-if="airing"
+        <div
             :class="[
-                'absolute bottom-2 left-2 rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium transition-opacity duration-200',
+                'absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent px-3 pt-10 pb-3 transition-opacity duration-200',
                 expanded && 'opacity-0',
             ]"
         >
-            {{ airing }}
-        </span>
+            <p class="line-clamp-2 text-sm leading-snug font-semibold text-balance">{{ title }}</p>
+            <p v-if="airing" class="mt-0.5 text-xs text-white/75">{{ airing }}</p>
+        </div>
     </div>
 </template>
