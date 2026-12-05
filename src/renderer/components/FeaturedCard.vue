@@ -74,6 +74,12 @@ onUnmounted(() => clearTimeout(hoverTimer));
         @mouseleave="onLeave"
         @transitionend="reveal"
         @click="mediaStore.viewMedia(item)"
+        tabindex="0"
+        role="link"
+        :aria-label="title"
+        @focus="openId = item.id"
+        @keydown.enter.self.prevent="mediaStore.viewMedia(item)"
+        @keydown.space.self.prevent="mediaStore.viewMedia(item)"
     >
         <img
             v-if="item.coverImage?.large"

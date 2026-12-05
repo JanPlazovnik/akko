@@ -146,11 +146,16 @@ function navigate() {
          to the card or the overlay, so this handles it for both -->
     <div
         ref="triggerRef"
-        class="relative"
+        class="relative rounded-xl"
         :style="accent"
         @mouseenter="onEnter"
         @mouseleave="onLeave"
         @click="navigate()"
+        tabindex="0"
+        role="link"
+        :aria-label="title"
+        @keydown.enter.self.prevent="navigate()"
+        @keydown.space.self.prevent="navigate()"
     >
         <Transition name="card-expand">
             <div

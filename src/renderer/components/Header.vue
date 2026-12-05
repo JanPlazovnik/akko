@@ -62,6 +62,7 @@ function onKeydown(event: KeyboardEvent) {
         target instanceof Element && target.closest('input, textarea, [contenteditable]');
     if ((event.ctrlKey && event.key.toLowerCase() === 'k') || (event.key === '/' && !typing)) {
         event.preventDefault();
+        openSearch();
         searchInput.value?.focus();
     }
 }
@@ -133,6 +134,7 @@ onUnmounted(() => clearTimeout(batTimer));
                     ? 'bg-white/10 ring-white/15'
                     : 'bg-white/5 ring-line hover:bg-white/8',
             ]"
+            @pointerdown="openSearch"
         >
             <Search :size="14" class="shrink-0 text-faint" />
             <input
@@ -142,7 +144,6 @@ onUnmounted(() => clearTimeout(batTimer));
                 spellcheck="false"
                 :placeholder="$t('header.search')"
                 class="w-0 min-w-0 flex-1 bg-transparent text-white outline-none placeholder:text-faint"
-                @focus="openSearch"
                 @input="onSearchInput"
                 @keydown="onSearchKeydown"
             />

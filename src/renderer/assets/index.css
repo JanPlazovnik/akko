@@ -25,6 +25,21 @@ body {
     @apply bg-canvas font-sans text-white antialiased;
 }
 
+/* Unlayered so it wins over outline-none; menus, dialogs and text fields show focus their own way */
+:focus-visible:not(
+    input,
+    textarea,
+    select,
+    [contenteditable],
+    [role='dialog'],
+    [role^='menuitem'],
+    [role='option'],
+    media-container
+) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
 @layer utilities {
     .drag {
         -webkit-app-region: drag;
