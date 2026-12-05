@@ -53,7 +53,7 @@ const thumbnail = computed(
                     <CountdownButton
                         :duration="finding ? null : COUNTDOWN_S"
                         :class="[
-                            'h-9 flex-1 rounded-full text-sm font-semibold text-black disabled:cursor-default',
+                            'h-9 flex-1 rounded-full text-sm font-semibold text-black',
                             finding ? 'bg-white' : 'bg-white/70',
                         ]"
                         :disabled="finding"

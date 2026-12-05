@@ -6,6 +6,7 @@ import type {
     AudioTrack,
     Chapter,
     FileMatch,
+    StreamConnecting,
     StreamStats,
     SubtitleBatch,
     SubtitleTrack,
@@ -54,6 +55,7 @@ export const usePlayerStore = defineStore('player', () => {
     const stats = ref<StreamStats | null>(null);
     // A swarm missing the pieces the player waits on crawls at a few KB/s and never finishes
     const stalled = ref(false);
+    const connecting = ref<StreamConnecting | null>(null);
     let slowSince: number | null = null;
     const fileMatch = ref<FileMatch | null>(null);
 
@@ -118,6 +120,10 @@ export const usePlayerStore = defineStore('player', () => {
 
     window.api.on('stream:subtitles', (id, batch) => {
         if (id === streamId.value) addCues(batch);
+    });
+
+    window.api.on('stream:connecting', (data) => {
+        if (loading.value) connecting.value = data;
     });
 
     window.api.on('stream:stats', (id, data) => {
@@ -195,6 +201,7 @@ export const usePlayerStore = defineStore('player', () => {
         error.value = null;
         stats.value = null;
         stalled.value = false;
+        connecting.value = null;
         slowSince = null;
         fileMatch.value = null;
         isPlaying.value = false;
@@ -256,7 +263,10 @@ export const usePlayerStore = defineStore('player', () => {
                 error.value = errorMessage(err);
             }
         } finally {
-            if (current === generation) loading.value = false;
+            if (current === generation) {
+                loading.value = false;
+                connecting.value = null;
+            }
         }
     }
 
@@ -277,6 +287,7 @@ export const usePlayerStore = defineStore('player', () => {
         error,
         stats,
         stalled,
+        connecting,
         fileMatch,
         isPlaying,
         currentTime,

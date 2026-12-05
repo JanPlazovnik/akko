@@ -135,6 +135,13 @@ export type StreamStats = {
     size: number;
 };
 
+// What a stream start is waiting on, before the video has a stream of its own
+export type StreamConnecting = {
+    phase: 'metadata' | 'header';
+    peers: number;
+    downloadSpeed: number;
+};
+
 export type PeerFlag = 'utp' | 'incoming' | 'encrypted' | 'seeder';
 
 export type PeerDetails = {
@@ -206,6 +213,7 @@ export type RendererEventMap = {
     'stream:fonts': [streamId: string, fonts: Uint8Array[]];
     'stream:chapters': [streamId: string, chapters: Chapter[]];
     'stream:stats': [streamId: string, stats: StreamStats];
+    'stream:connecting': [connecting: StreamConnecting];
     'accounts:changed': [accounts: Accounts];
     'anilist:outage': [outage: string | null];
 };

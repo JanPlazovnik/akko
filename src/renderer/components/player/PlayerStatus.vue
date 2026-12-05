@@ -78,9 +78,30 @@ const idle = computed(() => !player.loading && !player.error);
                     <EpisodeLabel />
                 </h2>
             </div>
-            <p :class="['text-sm', player.error ? 'text-red-300/90' : 'text-muted']">
-                {{ player.error ?? $t('player.connecting') }}
-            </p>
+            <p v-if="player.error" class="text-sm text-red-300/90">{{ player.error }}</p>
+            <div v-else class="space-y-1">
+                <p class="text-sm text-muted">
+                    {{
+                        player.connecting?.phase === 'header'
+                            ? $t('player.connectingHeader')
+                            : $t('player.connecting')
+                    }}
+                </p>
+                <p class="h-4 text-xs text-faint tabular-nums">
+                    <template v-if="player.connecting">
+                        {{
+                            $t(
+                                'player.connectingPeers',
+                                { n: player.connecting.peers },
+                                player.connecting.peers
+                            )
+                        }}
+                        <template v-if="player.connecting.downloadSpeed">
+                            · {{ formatSpeed(player.connecting.downloadSpeed) }}
+                        </template>
+                    </template>
+                </p>
+            </div>
             <button
                 class="no-drag cursor-pointer rounded-lg bg-white/10 px-4 py-2 text-sm font-medium transition-colors hover:bg-white/20"
                 @click="leave"

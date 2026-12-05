@@ -8,6 +8,7 @@ import {
     type FileMatch,
     type NetworkCheck,
     type StreamStartResult,
+    type StreamConnecting,
     type StreamStats,
     type TorrentDetails,
 } from '../../shared/ipc/api';
@@ -307,8 +308,19 @@ async function openStream(
     const { torrent, ready } = await liveTorrent(magnet);
     let opening: Promise<SubtitleSession> | undefined;
     let selected: TorrentFile | undefined;
+    let phase: StreamConnecting['phase'] = 'metadata';
+    const connectingTimer = setInterval(
+        () =>
+            sendToRenderer('stream:connecting', {
+                phase,
+                peers: torrent.numPeers,
+                downloadSpeed: torrent.downloadSpeed,
+            }),
+        STATS_INTERVAL_MS
+    );
     try {
         await guard(ready, signal, METADATA_TIMEOUT_MS, 'Timed out waiting for torrent metadata');
+        phase = 'header';
         log.debug(`Got metadata for ${torrent.infoHash}, ${torrent.files.length} files`);
         const { video, match, sidecars } = pickFiles(torrent.files, episode);
         selected = video;
@@ -350,6 +362,8 @@ async function openStream(
             await stopActive();
         }
         throw err;
+    } finally {
+        clearInterval(connectingTimer);
     }
 }
 

@@ -284,6 +284,8 @@
         "nothingPlaying": "Nothing is playing",
         "browse": "Browse anime",
         "connecting": "Finding peers and getting the torrent ready…",
+        "connectingHeader": "Loading the start of the video…",
+        "connectingPeers": "{n} peer | {n} peers",
         "bufferingStats": "{speed} · {peers} peers",
         "stalled": "The download stalled. Peers might not have the rest of this release.",
         "skip": "Skip {chapter}",
@@ -368,32 +370,45 @@
         "install": "Install",
         "installedBadge": "Installed",
         "accuracy": {
-            "high": "high",
-            "medium": "medium",
-            "low": "low"
+            "high": "High accuracy",
+            "medium": "Medium accuracy",
+            "low": "Low accuracy"
         }
     },
     "picker": {
         "overall": "#{n} overall",
         "choose": "Choose a release to stream",
         "resolution": "{r}p",
-        "counts": "{results} results · {sources} sources",
+        "resultCount": "{n} result | {n} results",
+        "sourceCount": "{n} source | {n} sources",
         "searchAgain": "Search again",
         "noExtensions": "No sources turned on",
         "noExtensionsDetail": "Sources are extensions that search for releases of this episode. Add one or turn one on in Settings.",
         "manageExtensions": "Open extension settings",
         "topPick": "Top pick",
-        "startsIn": "· starts in {n}s",
+        "startsIn": "starts in {n}s",
         "seeders": "{n} seeders",
         "searching": "Searching",
         "results": "No results | {n} result | {n} results",
-        "accuracy": "{accuracy} accuracy",
+        "accuracy": "How sure the source is that this is the right episode",
+        "match": {
+            "high": "Exact match",
+            "medium": "Likely match",
+            "low": "Possible mismatch"
+        },
         "bestRelease": "Best release",
         "batch": "Batch",
         "playingNow": "Playing now",
         "unsupportedAudioHint": "akko can't play DTS or TrueHD audio, so this release will be silent unless it has another audio track.",
         "unsupportedAudio": "Audio may not play",
-        "seedersTitle": "Seeders"
+        "chooseMyself": "Choose myself",
+        "errors": {
+            "list": "Couldn't load your extensions. Try searching again.",
+            "timeout": "Took too long to answer",
+            "unreachable": "Couldn't reach the source",
+            "status": "The source returned an error ({status})",
+            "failed": "The search failed"
+        }
     },
     "menu": {
         "search": "Search {name}",

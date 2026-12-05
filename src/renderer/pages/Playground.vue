@@ -498,7 +498,7 @@ async function restartOnboarding() {
                         <CountdownButton
                             :key="countdownKey"
                             :duration="5"
-                            class="h-9 rounded-full bg-white/70 px-4 text-sm font-semibold text-black"
+                            class="h-9 rounded-full bg-white/70 text-sm font-semibold text-black"
                             @click="countdownKey++"
                         >
                             Restart

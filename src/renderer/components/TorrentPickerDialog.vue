@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { AlertCircle, ArrowUp, Loader2, Play, RefreshCw, X } from '@lucide/vue';
+import { AlertCircle, Circle, CircleCheck, Loader2, Play, RefreshCw, Sprout, X } from '@lucide/vue';
 import {
     DialogClose,
     DialogContent,
@@ -66,11 +66,13 @@ const settingsStore = useSettingsStore();
 
 const RESOLUTIONS = ['1080', '720', '480'] as const;
 const AUTO_PICK_S = 6;
-const ACCURACY_DOT: Record<TorrentResult['accuracy'], string> = {
-    high: 'bg-emerald-400',
-    medium: 'bg-amber-400',
-    low: 'bg-red-400',
-};
+// Every result says how well it matches; only the icons of a sure or doubtful match get colour
+const ACCURACY = {
+    high: { icon: CircleCheck, class: 'text-faint', iconClass: 'text-emerald-400' },
+    medium: { icon: Circle, class: 'text-faint', iconClass: '' },
+    low: { icon: AlertCircle, class: 'text-amber-300', iconClass: '' },
+} satisfies Record<TorrentResult['accuracy'], { icon: unknown; class: string; iconClass: string }>;
+const CHIP = 'rounded bg-white/6 px-1.5 py-px font-medium text-white/55';
 
 const sources = ref<Source[]>([]);
 const listError = ref<string | null>(null);
@@ -84,18 +86,31 @@ const episodeNumber = computed(() => props.episode.absoluteNumber ?? props.episo
 const episodeTitle = computed(() => props.episode.title);
 const STATUS_RANK = (s: Source) =>
     s.results.length ? 0 : s.status === 'loading' ? 1 : s.status === 'done' ? 2 : 3;
+const MATCH_RANK: Record<TorrentResult['accuracy'], number> = { high: 0, medium: 1, low: 2 };
+const bestMatch = (s: Source) => Math.min(3, ...s.results.map((r) => MATCH_RANK[r.accuracy]));
+// Sources with surer matches come first, then the better seeded
 const orderedSources = computed(() =>
     [...sources.value].sort(
         (a, b) =>
             STATUS_RANK(a) - STATUS_RANK(b) ||
+            bestMatch(a) - bestMatch(b) ||
             (b.results[0]?.seeders ?? 0) - (a.results[0]?.seeders ?? 0)
     )
 );
 const searching = computed(() => sources.value.some((s) => s.status === 'loading'));
 const totalResults = computed(() => sources.value.reduce((n, s) => n + s.results.length, 0));
 
-const accuracyLabel = (accuracy: string) =>
-    translateOr(`extensions.accuracy.${accuracy}`, accuracy);
+const accuracyLabel = (accuracy: string) => translateOr(`picker.match.${accuracy}`, accuracy);
+
+// A source's own error text is for the log; the list says what went wrong in plain words
+function sourceError(message: string): string {
+    if (/timed out|timeout/i.test(message)) return t('picker.errors.timeout');
+    if (/fetch failed|network|ENOTFOUND|ECONN|EAI_AGAIN|ETIMEDOUT/i.test(message))
+        return t('picker.errors.unreachable');
+    const status = /\b([45]\d\d)\b/.exec(message)?.[1];
+    if (status) return t('picker.errors.status', { status });
+    return t('picker.errors.failed');
+}
 
 function isPlaying(result: TorrentResult): boolean {
     return player.selection?.torrent.magnet === torrentId(result.link, result.hash);
@@ -104,6 +119,7 @@ function isPlaying(result: TorrentResult): boolean {
 function sortResults(results: TorrentResult[]): TorrentResult[] {
     return [...results].sort(
         (a, b) =>
+            MATCH_RANK[a.accuracy] - MATCH_RANK[b.accuracy] ||
             Number(hasUnsupportedAudio(a)) - Number(hasUnsupportedAudio(b)) ||
             b.seeders - a.seeders ||
             Date.parse(b.date) - Date.parse(a.date)
@@ -176,6 +192,14 @@ const best = computed(() => {
     return topPick(results, last ? parseTitle(last).group : null);
 });
 const bestSource = computed(() => sources.value.find((s) => s.id === best.value?.extensionId));
+const bestMeta = computed(() =>
+    [
+        bestSource.value?.name,
+        best.value?.size && formatBytes(best.value.size),
+        best.value?.seeders && t('picker.seeders', { n: best.value.seeders }),
+        autoPickIn.value && t('picker.startsIn', { n: autoPickIn.value }),
+    ].filter((part): part is string => Boolean(part))
+);
 
 // Swapping the release of what's already playing is always a manual choice
 const replacing = computed(
@@ -310,11 +334,10 @@ async function pick(result: TorrentResult) {
                                 </button>
                             </div>
                             <span class="text-xs text-faint">
+                                {{ $t('picker.resultCount', { n: totalResults }, totalResults) }}
+                                ·
                                 {{
-                                    $t('picker.counts', {
-                                        results: totalResults,
-                                        sources: sources.length,
-                                    })
+                                    $t('picker.sourceCount', { n: sources.length }, sources.length)
                                 }}
                             </span>
                             <button
@@ -341,8 +364,12 @@ async function pick(result: TorrentResult) {
                     @pointerdown="browse"
                     @keydown="browse"
                 >
-                    <p v-if="listError" class="px-3 py-12 text-center text-sm text-red-300">
-                        {{ listError }}
+                    <p
+                        v-if="listError"
+                        class="px-3 py-12 text-center text-sm text-red-300"
+                        :title="listError"
+                    >
+                        {{ $t('picker.errors.list') }}
                     </p>
 
                     <div
@@ -363,44 +390,37 @@ async function pick(result: TorrentResult) {
 
                     <div
                         v-if="best"
-                        class="mt-4 flex items-center gap-4 rounded-xl bg-accent/8 px-4 py-3 ring-1 ring-accent/25"
+                        class="mt-3 flex items-center gap-4 rounded-xl bg-accent/8 px-4 py-3 ring-1 ring-accent/25"
                     >
                         <div class="min-w-0 flex-1">
-                            <p class="text-xs font-semibold text-accent">
-                                {{ $t('picker.topPick') }}
-                                <span v-if="autoPickIn" class="font-medium text-muted">
-                                    {{ $t('picker.startsIn', { n: autoPickIn }) }}
-                                </span>
-                            </p>
-                            <p class="mt-1 truncate text-sm text-white/90">
+                            <p class="truncate text-sm text-white/90" :title="best.title">
                                 <span
                                     v-if="parseTitle(best.title).group"
-                                    class="mr-1.5 font-semibold"
+                                    class="mr-1.5 font-semibold text-white"
                                 >
                                     {{ parseTitle(best.title).group }}
                                 </span>
                                 {{ parseTitle(best.title).name }}
                             </p>
-                            <p class="mt-1 text-[11px] text-faint">
-                                {{
-                                    [
-                                        bestSource?.name,
-                                        best.size && formatBytes(best.size),
-                                        best.seeders && $t('picker.seeders', { n: best.seeders }),
-                                    ]
-                                        .filter(Boolean)
-                                        .join(' · ')
-                                }}
+                            <p class="mt-1 truncate text-[11px] text-faint">
+                                <span class="font-semibold text-accent">
+                                    {{ $t('picker.topPick') }}
+                                </span>
+                                <template v-for="part in bestMeta" :key="part">
+                                    · {{ part }}
+                                </template>
                             </p>
                         </div>
                         <CountdownButton
                             :duration="autoPickIn ? AUTO_PICK_S : null"
+                            :cancel-label="$t('picker.chooseMyself')"
                             :class="[
-                                'h-9 shrink-0 rounded-full px-5 text-sm font-semibold text-black disabled:opacity-40',
+                                'h-9 shrink-0 rounded-full text-sm font-semibold text-black data-disabled:opacity-40',
                                 autoPickIn ? 'bg-white/70' : 'bg-white',
                             ]"
                             :disabled="selecting"
                             @click="pick(best)"
+                            @cancel="browse"
                         >
                             <Play :size="13" fill="currentColor" />
                             {{ $t('common.play') }}
@@ -436,7 +456,7 @@ async function pick(result: TorrentResult) {
                                 :title="source.error"
                             >
                                 <AlertCircle :size="12" class="shrink-0" />
-                                <span class="truncate">{{ source.error }}</span>
+                                <span class="truncate">{{ sourceError(source.error ?? '') }}</span>
                             </span>
                             <span v-else class="text-xs text-faint">
                                 {{
@@ -465,7 +485,7 @@ async function pick(result: TorrentResult) {
                             @click="pick(result)"
                         >
                             <div class="min-w-0 flex-1">
-                                <p class="truncate text-sm text-white/90">
+                                <p class="truncate text-sm text-white/70" :title="result.title">
                                     <span
                                         v-if="parseTitle(result.title).group"
                                         class="mr-1.5 font-semibold text-accent"
@@ -476,41 +496,30 @@ async function pick(result: TorrentResult) {
                                 </p>
                                 <div class="mt-1 flex items-center gap-2 text-[11px] text-faint">
                                     <span
-                                        class="flex items-center gap-1.5"
-                                        :title="
-                                            $t('picker.accuracy', {
-                                                accuracy: accuracyLabel(result.accuracy),
-                                            })
-                                        "
+                                        :class="[
+                                            'flex items-center gap-1',
+                                            ACCURACY[result.accuracy].class,
+                                        ]"
+                                        :title="$t('picker.accuracy')"
                                     >
-                                        <span
-                                            :class="[
-                                                'size-1.5 rounded-full',
-                                                ACCURACY_DOT[result.accuracy],
-                                            ]"
+                                        <component
+                                            :is="ACCURACY[result.accuracy].icon"
+                                            :size="11"
+                                            :class="ACCURACY[result.accuracy].iconClass"
                                         />
                                         {{ accuracyLabel(result.accuracy) }}
                                     </span>
-                                    <span
-                                        v-if="parseTitle(result.title).resolution"
-                                        class="rounded bg-white/8 px-1.5 py-px font-medium text-white/70"
-                                    >
+                                    <span v-if="parseTitle(result.title).resolution" :class="CHIP">
                                         {{
                                             $t('picker.resolution', {
                                                 r: parseTitle(result.title).resolution,
                                             })
                                         }}
                                     </span>
-                                    <span
-                                        v-if="result.type === 'best'"
-                                        class="rounded bg-emerald-400/12 px-1.5 py-px font-medium text-emerald-300"
-                                    >
+                                    <span v-if="result.type === 'best'" :class="CHIP">
                                         {{ $t('picker.bestRelease') }}
                                     </span>
-                                    <span
-                                        v-else-if="result.type === 'batch'"
-                                        class="rounded bg-sky-400/12 px-1.5 py-px font-medium text-sky-300"
-                                    >
+                                    <span v-else-if="result.type === 'batch'" :class="CHIP">
                                         {{ $t('picker.batch') }}
                                     </span>
                                     <span
@@ -533,18 +542,18 @@ async function pick(result: TorrentResult) {
                             </div>
 
                             <div class="flex shrink-0 items-center gap-4 text-xs tabular-nums">
-                                <span v-if="result.size" class="w-16 text-right text-muted">
+                                <span v-if="result.size" class="w-16 text-right text-faint">
                                     {{ formatBytes(result.size) }}
                                 </span>
                                 <span
                                     v-if="result.seeders"
                                     :class="[
                                         'flex w-12 items-center justify-end gap-1',
-                                        result.seeders >= 10 ? 'text-emerald-400' : 'text-muted',
+                                        result.seeders >= 10 ? 'text-emerald-400' : 'text-faint',
                                     ]"
-                                    :title="$t('picker.seedersTitle')"
+                                    :title="$t('picker.seeders', { n: result.seeders })"
                                 >
-                                    <ArrowUp :size="11" />
+                                    <Sprout :size="12" />
                                     {{ result.seeders }}
                                 </span>
                                 <span
