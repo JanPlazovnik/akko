@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
-import { ArrowRight, Star } from '@lucide/vue';
+import { ArrowRight, Star, TrendingUp } from '@lucide/vue';
 import type { Media } from '@shared/graphql/queries';
 import { useMediaStore } from '../stores/media';
 import { useAccountsStore } from '../stores/accounts';
@@ -96,6 +96,10 @@ function go(index: number) {
                 :key="current.id"
                 class="relative z-10 flex h-full max-w-2xl flex-col justify-end gap-4 px-10 pb-14"
             >
+                <p class="-mb-1 flex items-center gap-2 text-sm font-semibold text-white/85">
+                    <TrendingUp :size="16" :stroke-width="2.5" class="text-accent" />
+                    {{ $t('hero.trending', { rank: heroIndex + 1 }) }}
+                </p>
                 <h2 v-if="logo">
                     <img
                         :src="logo"
@@ -120,10 +124,8 @@ function go(index: number) {
                         <Star :size="14" class="fill-accent text-accent" />
                         {{ current.averageScore }}%
                     </span>
-                    <span v-if="current.averageScore" class="text-white/25">•</span>
-                    <span>{{ $t('hero.trending', { rank: heroIndex + 1 }) }}</span>
-                    <template v-for="part in mediaMeta(current)" :key="part">
-                        <span class="text-white/25">•</span>
+                    <template v-for="(part, i) in mediaMeta(current)" :key="part">
+                        <span v-if="i || current.averageScore" class="text-white/25">•</span>
                         <span>{{ part }}</span>
                     </template>
                 </div>
