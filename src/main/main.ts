@@ -52,7 +52,7 @@ const createWindow = () => {
         minHeight: 600,
         frame: false,
         show: false,
-        backgroundColor: '#07070a',
+        backgroundColor: '#060606',
         icon: app.isPackaged
             ? undefined
             : path.join(app.getAppPath(), isWindows ? 'assets/icon.ico' : 'assets/icon.png'),

@@ -18,7 +18,7 @@ const CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000;
 
 const PAGE = `<!doctype html>
 <html><head><meta charset="UTF-8"><style>
-html, body { margin: 0; height: 100%; background: #07070a; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #060606; overflow: hidden; }
 body { display: grid; place-content: center; justify-items: center; gap: 14px;
     font: 500 12px system-ui, sans-serif; color: rgb(255 255 255 / 0.75); user-select: none;
     -webkit-app-region: drag; }
@@ -139,7 +139,7 @@ export async function updateOnLaunch(): Promise<LaunchUpdate> {
         maximizable: false,
         fullscreenable: false,
         show: false,
-        backgroundColor: '#07070a',
+        backgroundColor: '#060606',
         title: 'akko',
     });
     window.once('ready-to-show', () => window.show());

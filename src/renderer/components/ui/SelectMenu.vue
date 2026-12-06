@@ -48,7 +48,7 @@ function select(value: string) {
         <DropdownMenuPortal>
             <DropdownMenuContent
                 :class="[
-                    'z-50 bg-[#1c1c1c] border border-white/8 rounded-xl shadow-2xl py-1 min-w-36',
+                    'z-50 bg-raised border border-white/8 rounded-xl shadow-2xl py-1 min-w-36',
                     scrollable ? 'max-h-64 overflow-y-auto' : '',
                 ]"
                 :side-offset="6"

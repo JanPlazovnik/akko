@@ -75,7 +75,7 @@ function toggle(value: string, checked: boolean) {
 
         <DropdownMenuPortal>
             <DropdownMenuContent
-                class="z-50 bg-[#1c1c1c] border border-white/8 rounded-xl shadow-2xl overflow-hidden min-w-44"
+                class="z-50 bg-raised border border-white/8 rounded-xl shadow-2xl overflow-hidden min-w-44"
                 :side-offset="6"
                 align="start"
             >
