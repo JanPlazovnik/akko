@@ -73,24 +73,32 @@ const ROW = 'border-t border-line px-5 py-2.5 text-sm whitespace-nowrap';
 </script>
 
 <template>
-    <div class="flex min-h-full">
-        <SectionSidebar v-if="details" :title="$t('torrent.title')" :sections="SECTIONS" />
-        <h1
-            v-else
-            class="w-56 shrink-0 px-8 py-8 font-display text-2xl font-semibold tracking-tight"
-        >
+    <div v-if="!details" class="flex min-h-full flex-col px-8 py-8">
+        <h1 class="font-display text-2xl font-semibold tracking-tight">
             {{ $t('torrent.title') }}
         </h1>
-
-        <div v-if="loaded && !details" class="grid flex-1 place-items-center px-8 pb-24">
-            <div class="max-w-sm text-center">
-                <Radio :size="28" class="mx-auto text-white/25" />
-                <p class="mt-4 font-display text-lg font-medium">{{ $t('torrent.idle') }}</p>
-                <p class="mt-1 text-sm text-faint">{{ $t('torrent.idleDescription') }}</p>
-            </div>
+        <div
+            v-if="loaded"
+            class="flex flex-1 flex-col items-center justify-center pb-24 text-center"
+        >
+            <Radio :size="28" class="text-white/25" />
+            <p class="mt-4 font-display text-lg font-medium">{{ $t('torrent.idle') }}</p>
+            <p class="mt-1 max-w-xs text-sm text-balance text-muted">
+                {{ $t('torrent.idleDescription') }}
+            </p>
+            <RouterLink
+                to="/"
+                class="mt-5 inline-flex h-8 items-center rounded-full bg-white/10 px-4 text-xs font-medium transition-colors hover:bg-white/20"
+            >
+                {{ $t('player.browse') }}
+            </RouterLink>
         </div>
+    </div>
 
-        <div v-else-if="details" class="min-w-0 flex-1 px-8 py-8 pb-24">
+    <div v-else class="flex min-h-full">
+        <SectionSidebar :title="$t('torrent.title')" :sections="SECTIONS" />
+
+        <div class="min-w-0 flex-1 px-8 py-8 pb-24">
             <div class="max-w-5xl space-y-12">
                 <section id="overview" class="scroll-mt-6">
                     <h2 class="font-display text-xl leading-snug font-semibold break-words">
