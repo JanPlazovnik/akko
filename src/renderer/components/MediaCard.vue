@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, inject, watch } from 'vue';
-import { ArrowRight, Star } from '@lucide/vue';
+import { ArrowRight, Bookmark, Check, Star } from '@lucide/vue';
 import type { Media } from '@shared/graphql/queries';
 import { useMediaStore } from '../stores/media';
 import { useListStore } from '../stores/list';
@@ -9,7 +9,7 @@ import { accentStyle } from '../lib/accent';
 import {
     formatLabel,
     genreLabel,
-    listLabel,
+    listStatusLabel,
     mediaMeta,
     seasonLabel,
     stripHtml,
@@ -30,6 +30,26 @@ const episodeTotal = computed(
 );
 
 const title = computed(() => accounts.titleOf(props.item));
+
+// Finished and planned shows get a quiet corner mark; the rest name their status, and shows in
+// progress add the count and a bar along the bottom
+const listStatus = computed(() => listEntry.value?.status ?? null);
+const cornerMark = computed(() =>
+    listStatus.value === 'COMPLETED' || listStatus.value === 'PLANNING' ? listStatus.value : null
+);
+const inProgress = computed(
+    () =>
+        (listStatus.value === 'CURRENT' || listStatus.value === 'REPEATING') &&
+        !!listEntry.value?.progress
+);
+const progressCount = computed(() =>
+    inProgress.value ? `${listEntry.value!.progress}/${episodeTotal.value ?? '?'}` : null
+);
+const progressFraction = computed(() =>
+    inProgress.value && episodeTotal.value
+        ? Math.min(1, listEntry.value!.progress! / episodeTotal.value)
+        : null
+);
 const coverImage = computed(() => props.item.coverImage?.large ?? null);
 const synopsis = computed(() => stripHtml(props.item.description));
 const meta = computed(() => mediaMeta(props.item));
@@ -202,10 +222,36 @@ function navigate() {
                     {{ item.averageScore }}
                 </span>
                 <span
-                    v-if="listEntry"
-                    class="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium"
+                    v-if="cornerMark"
+                    :class="[
+                        'absolute top-2 right-2 grid size-[22px] place-items-center rounded-full bg-black/80',
+                        cornerMark === 'COMPLETED' ? 'text-accent' : 'text-white/80',
+                    ]"
+                    :title="listStatusLabel(cornerMark)"
+                    :aria-label="listStatusLabel(cornerMark)"
                 >
-                    {{ listLabel(listEntry, episodeTotal) }}
+                    <Check v-if="cornerMark === 'COMPLETED'" :size="12" :stroke-width="3" />
+                    <!-- The notch in its base makes it look high when centred exactly -->
+                    <Bookmark v-else :size="12" class="translate-y-[0.5px] fill-current" />
+                </span>
+                <!-- One line of inline text, so the count sits on the same baseline as the status -->
+                <span
+                    v-else-if="listStatus"
+                    class="absolute bottom-2.5 left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium"
+                >
+                    {{ listStatusLabel(listStatus) }}
+                    <span v-if="progressCount" class="ml-0.5 text-white/55 tabular-nums">{{
+                        progressCount
+                    }}</span>
+                </span>
+                <span
+                    v-if="progressFraction !== null"
+                    class="absolute inset-x-0 bottom-0 h-1 bg-white/20"
+                >
+                    <span
+                        class="block h-full bg-accent"
+                        :style="{ width: `${progressFraction * 100}%` }"
+                    />
                 </span>
             </div>
 

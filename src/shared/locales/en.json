@@ -139,7 +139,7 @@
             "PAUSED": "Paused",
             "DROPPED": "Dropped"
         },
-        "listProgress": "{status} · {progress}/{total}",
+        "listProgress": "{status} {progress}/{total}",
         "relation": {
             "SEQUEL": "Sequel",
             "PREQUEL": "Prequel",
