@@ -239,7 +239,7 @@ function navigate() {
                     v-if="item.averageScore"
                     class="absolute top-2 left-2 flex items-center gap-1 rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-semibold"
                 >
-                    <Star :size="10" class="fill-white/80 text-white/80" />
+                    <Star :size="10" class="fill-accent text-accent" />
                     {{ item.averageScore }}
                 </span>
                 <span
