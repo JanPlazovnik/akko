@@ -66,7 +66,7 @@ onUnmounted(() => clearTimeout(hoverTimer));
     <div
         ref="cardRef"
         :class="[
-            'relative h-[300px] shrink-0 cursor-pointer overflow-hidden rounded-xl bg-raised ring-1 ring-white/5 transition-[width,box-shadow] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]',
+            'relative h-[300px] shrink-0 cursor-pointer overflow-hidden rounded-xl bg-black ring-1 ring-white/5 transition-[width,box-shadow] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]',
             expanded ? 'w-[533px] ring-white/10' : 'w-[200px]',
         ]"
         :style="accentStyle(item.coverImage?.color)"
@@ -85,7 +85,7 @@ onUnmounted(() => clearTimeout(hoverTimer));
             v-if="item.coverImage?.large"
             :src="item.coverImage.large"
             :class="[
-                'absolute inset-y-0 left-0 h-full w-[200px] object-cover transition-opacity duration-300',
+                'absolute inset-y-0 left-0 h-full w-[200px] object-cover mask-[linear-gradient(to_top,rgb(0_0_0/0.15),black_45%)] transition-opacity duration-300',
                 expanded && 'opacity-0',
             ]"
         />
@@ -97,18 +97,15 @@ onUnmounted(() => clearTimeout(hoverTimer));
                 expanded ? 'opacity-100' : 'pointer-events-none opacity-0',
             ]"
         >
-            <img v-if="backdrop" :src="backdrop" class="absolute inset-0 size-full object-cover" />
-            <img
-                v-else-if="item.coverImage?.large"
-                :src="item.coverImage.large"
-                class="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-2xl"
-            />
-            <div
-                class="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 via-45% to-transparent"
-            />
-            <div
-                class="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent"
-            />
+            <!-- The art fades through masks over the black card, as overlays on top let it show at the rounded corners -->
+            <div class="absolute inset-0 backdrop-fade">
+                <img v-if="backdrop" :src="backdrop" class="size-full object-cover" />
+                <img
+                    v-else-if="item.coverImage?.large"
+                    :src="item.coverImage.large"
+                    class="size-full scale-110 object-cover opacity-60 blur-2xl"
+                />
+            </div>
 
             <div class="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-6">
                 <img
@@ -171,7 +168,7 @@ onUnmounted(() => clearTimeout(hoverTimer));
         </div>
         <div
             :class="[
-                'absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent px-3 pt-10 pb-3 transition-opacity duration-200',
+                'absolute inset-x-0 bottom-0 px-3 pt-10 pb-3 transition-opacity duration-200',
                 expanded && 'opacity-0',
             ]"
         >
@@ -180,3 +177,12 @@ onUnmounted(() => clearTimeout(hoverTimer));
         </div>
     </div>
 </template>
+
+<style scoped>
+.backdrop-fade {
+    mask-image:
+        linear-gradient(to right, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.5) 45%, black),
+        linear-gradient(to top, rgb(0 0 0 / 0.2), black 50%);
+    mask-composite: intersect;
+}
+</style>
