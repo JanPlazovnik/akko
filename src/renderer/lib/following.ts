@@ -19,6 +19,7 @@ const byMutual = (a: FollowingEntry, b: FollowingEntry) =>
 export function useFollowingEntries(mediaId: Ref<number | null | undefined>) {
     const accounts = useAccountsStore();
     const entries = ref<FollowingEntry[]>([]);
+    const loading = ref(false);
     let request = 0;
 
     async function load(id: number | null | undefined) {
@@ -27,6 +28,7 @@ export function useFollowingEntries(mediaId: Ref<number | null | undefined>) {
         const viewer = accounts.anilist;
         if (!id || !viewer) return;
         const scoreFormat = viewer.scoreFormat as ScoreFormat;
+        loading.value = true;
         try {
             await staleWhileRevalidate(
                 (maxAge) =>
@@ -43,6 +45,8 @@ export function useFollowingEntries(mediaId: Ref<number | null | undefined>) {
             );
         } catch (err) {
             log.warn(`Failed to load followed users for ${id}:`, err);
+        } finally {
+            if (current === request) loading.value = false;
         }
     }
 
@@ -54,5 +58,5 @@ export function useFollowingEntries(mediaId: Ref<number | null | undefined>) {
         }
     );
 
-    return entries;
+    return { entries, loading };
 }

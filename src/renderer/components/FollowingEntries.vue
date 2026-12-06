@@ -14,7 +14,7 @@ const props = defineProps<{ mediaId: number }>();
 
 const accounts = useAccountsStore();
 const mediaStore = useMediaStore();
-const entries = useFollowingEntries(toRef(props, 'mediaId'));
+const { entries, loading } = useFollowingEntries(toRef(props, 'mediaId'));
 
 const episodeTotal = computed(() => mediaStore.episodeTotal(props.mediaId));
 const scoreMax = computed(() => accounts.scoreScale().max);
@@ -57,7 +57,21 @@ const progressOf = (entry: FollowingEntry) =>
 </script>
 
 <template>
-    <div v-if="entries.length" class="mt-6">
+    <div
+        v-if="loading && !entries.length"
+        class="mt-6 flex h-9 animate-pulse items-center gap-3 pl-1"
+        aria-busy="true"
+    >
+        <span class="flex -space-x-2">
+            <span
+                v-for="i in AVATARS"
+                :key="i"
+                class="size-7 rounded-full bg-raised ring-2 ring-surface"
+            />
+        </span>
+        <span class="h-3 w-64 rounded bg-raised" />
+    </div>
+    <div v-else-if="entries.length" class="mt-6">
         <button
             :aria-expanded="expanded"
             aria-controls="following-list"

@@ -114,6 +114,17 @@ const links = computed(() => {
 const sequel = computed(
     () => details.value?.related.find((r) => r.relation === 'SEQUEL')?.media ?? null
 );
+
+// Cards carry enough to know what the details will hold, so placeholders only stand in for what's coming
+const detailsPending = ref(false);
+const relatedAnime = computed(() =>
+    (media.value?.relations?.edges ?? []).filter((edge) => edge?.node?.type === 'ANIME')
+);
+const expectsSequel = computed(() =>
+    relatedAnime.value.some((edge) => edge?.relationType === 'SEQUEL')
+);
+const tagsPending = computed(() => detailsPending.value && !media.value?.tags);
+const TAG_PLACEHOLDERS = [64, 52, 76, 58, 88, 60];
 const relatedLabels = computed(
     () =>
         new Map(
@@ -272,7 +283,12 @@ async function load(id: number) {
     try {
         // Cards only carry list fields, so always load the details (streaming episodes etc.)
         const details = mediaStore.fetchMedia(id);
-        if (media.value) details.catch(() => undefined);
+        detailsPending.value = !mediaStore.detailsFor(id);
+        void details
+            .catch(() => undefined)
+            .finally(() => {
+                if (routeMediaId.value === id) detailsPending.value = false;
+            });
         const loadedMedia = media.value ?? (await details);
         if (!loadedMedia) {
             loadError.value = { missing: true };
@@ -422,6 +438,10 @@ const formatAirDate = (date: string) =>
                                 <span class="text-white/25">•</span>
                                 <span>{{ studio }}</span>
                             </template>
+                            <template v-else-if="detailsPending">
+                                <span class="text-white/25">•</span>
+                                <span class="h-3.5 w-24 animate-pulse rounded bg-raised" />
+                            </template>
                         </div>
 
                         <div class="mt-5 flex items-center gap-3">
@@ -457,6 +477,10 @@ const formatAirDate = (date: string) =>
                             >
                                 <Clapperboard :size="16" />
                             </button>
+                            <span
+                                v-else-if="detailsPending"
+                                class="size-10 shrink-0 animate-pulse rounded-full bg-raised"
+                            />
                             <a
                                 v-for="link in links"
                                 :key="link.icon"
@@ -478,6 +502,10 @@ const formatAirDate = (date: string) =>
                                 </span>
                                 <ChevronRight :size="15" class="shrink-0" />
                             </button>
+                            <span
+                                v-else-if="detailsPending && expectsSequel"
+                                class="ml-2 h-4 w-64 animate-pulse rounded bg-raised"
+                            />
                         </div>
 
                         <div v-if="description" class="mt-6 max-w-[34rem]">
@@ -504,7 +532,7 @@ const formatAirDate = (date: string) =>
                         </div>
 
                         <div
-                            v-if="media.genres?.length || tags.open.length"
+                            v-if="media.genres?.length || tags.open.length || tagsPending"
                             class="mt-5 flex flex-wrap items-center gap-1.5"
                         >
                             <Badge
@@ -515,6 +543,14 @@ const formatAirDate = (date: string) =>
                             >
                                 {{ genreLabel(genre!) }}
                             </Badge>
+                            <template v-if="tagsPending">
+                                <span
+                                    v-for="width in TAG_PLACEHOLDERS"
+                                    :key="width"
+                                    class="h-[23px] animate-pulse rounded-md bg-raised"
+                                    :style="{ width: `${width}px` }"
+                                />
+                            </template>
                             <Badge
                                 v-for="tag in tags.open"
                                 :key="tag"
@@ -729,17 +765,18 @@ const formatAirDate = (date: string) =>
                 </section>
 
                 <MediaRow
-                    v-if="details?.related.length"
                     :title="$t('mediaInfo.related')"
-                    :items="details.related.map((r) => r.media)"
+                    :items="details?.related.map((r) => r.media) ?? []"
+                    :loading="detailsPending && relatedAnime.length > 0"
+                    :placeholders="Math.min(relatedAnime.length, 8)"
                     :labels="relatedLabels"
                     gutter="px-10"
                     class="mt-4"
                 />
                 <MediaRow
-                    v-if="details?.recommendations.length"
                     :title="$t('mediaInfo.moreLikeThis')"
-                    :items="details.recommendations"
+                    :items="details?.recommendations ?? []"
+                    :loading="detailsPending"
                     gutter="px-10"
                 />
             </div>

@@ -35,7 +35,7 @@ const backdrop = computed(
 );
 
 // Only the slide on screen asks who has seen it, which keeps the dashboard to one request at a time
-const following = useFollowingEntries(computed(() => current.value?.id));
+const { entries: following } = useFollowingEntries(computed(() => current.value?.id));
 const seen = computed(() => following.value.filter((e) => e.status !== 'PLANNING'));
 const seenLabel = computed(() => {
     const [first, ...rest] = seen.value;

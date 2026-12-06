@@ -7,13 +7,15 @@ import FeaturedCard from './FeaturedCard.vue';
 import type { Media } from '@shared/graphql/queries';
 import type { ContinueItem } from '../stores/progress';
 
-const { gutter = 'px-8' } = defineProps<{
+const { gutter = 'px-8', placeholders = 8 } = defineProps<{
     title: string;
     items: Media[];
     continueItems?: Map<number, ContinueItem>;
     labels?: Map<number, string>;
     gutter?: string;
     featured?: boolean;
+    loading?: boolean;
+    placeholders?: number;
 }>();
 const emit = defineEmits<{ play: [item: ContinueItem] }>();
 
@@ -86,7 +88,19 @@ function onClickCapture(e: MouseEvent) {
 </script>
 
 <template>
-    <section v-if="items.length" class="pt-8">
+    <section v-if="loading && !items.length" class="pt-8" aria-busy="true">
+        <h3 :class="['mb-3 font-display text-xl font-semibold tracking-tight', gutter]">
+            {{ title }}
+        </h3>
+        <div :class="['flex gap-4 overflow-hidden pt-2 pb-2', gutter]">
+            <div v-for="i in placeholders" :key="i" class="w-[168px] shrink-0 animate-pulse">
+                <div class="aspect-2/3 rounded-xl bg-raised" />
+                <div class="mt-2.5 h-3 w-3/4 rounded bg-raised" />
+                <div class="mt-2 h-2.5 w-1/2 rounded bg-raised" />
+            </div>
+        </div>
+    </section>
+    <section v-else-if="items.length" class="pt-8">
         <div :class="['mb-3 flex items-center justify-between', gutter]">
             <h3 class="font-display text-xl font-semibold tracking-tight">{{ title }}</h3>
             <div class="flex gap-1">
