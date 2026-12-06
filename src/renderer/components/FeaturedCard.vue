@@ -172,8 +172,8 @@ onUnmounted(() => clearTimeout(hoverTimer));
                 expanded && 'opacity-0',
             ]"
         >
+            <p v-if="airing" class="mb-0.5 text-xs text-white/75">{{ airing }}</p>
             <p class="line-clamp-2 text-sm leading-snug font-semibold text-balance">{{ title }}</p>
-            <p v-if="airing" class="mt-0.5 text-xs text-white/75">{{ airing }}</p>
         </div>
     </div>
 </template>
