@@ -6,6 +6,7 @@ export type MediaSummary = {
     title: string;
     coverImage?: string | null;
     bannerImage?: string | null;
+    color?: string | null;
     format?: string | null;
     episodeCount?: number | null;
 };
@@ -58,6 +59,7 @@ export function mediaToSummary(media: Media, title: string): MediaSummary {
         title,
         coverImage: media.coverImage?.large,
         bannerImage: media.bannerImage,
+        color: media.coverImage?.color,
         format: media.format,
         episodeCount: media.episodes,
     };

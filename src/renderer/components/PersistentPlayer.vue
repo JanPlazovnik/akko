@@ -6,6 +6,8 @@ import '@videojs/html/video/ui';
 import '@videojs/html/base.css';
 import { toast } from '../lib/toast';
 import { usePlayerStore } from '../stores/player';
+import { useMediaStore } from '../stores/media';
+import { accentStyle } from '../lib/accent';
 import { useProgressStore } from '../stores/progress';
 import { useQueueStore } from '../stores/queue';
 import { formatTimestamp } from '../lib/watching';
@@ -49,6 +51,14 @@ const HOTKEYS = [
 const route = useRoute();
 const router = useRouter();
 const player = usePlayerStore();
+const mediaStore = useMediaStore();
+
+// The player takes the show's colour; selections saved before it was recorded look it up instead
+const accent = computed(() => {
+    const media = player.selection?.media;
+    if (!media) return undefined;
+    return accentStyle(media.color ?? mediaStore.mediaFor(media.anilistId)?.coverImage?.color);
+});
 const progress = useProgressStore();
 const queue = useQueueStore();
 
@@ -293,7 +303,7 @@ onUnmounted(() => audioBridge?.dispose());
                       { 'is-dragging': isDragging },
                   ]
         "
-        :style="isPlayerRoute ? undefined : miniStyle"
+        :style="[accent, isPlayerRoute ? undefined : miniStyle]"
         @pointerdown.capture="onPress"
         @click="onMiniClick"
     >
