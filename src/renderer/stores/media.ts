@@ -95,7 +95,7 @@ function releaseDate(date: FuzzyDate): string | null {
     return released <= Date.now() ? new Date(released).toISOString() : null;
 }
 
-function getCurrentSeason(): VariablesOf<typeof DashboardQuery> {
+export function getCurrentSeason(): VariablesOf<typeof DashboardQuery> {
     const month = new Date().getMonth() + 1;
     const year = new Date().getFullYear();
     const season = month <= 3 ? 'WINTER' : month <= 6 ? 'SPRING' : month <= 9 ? 'SUMMER' : 'FALL';

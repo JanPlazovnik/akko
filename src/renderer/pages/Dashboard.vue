@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRevalidate } from '../lib/clock';
 import { toast } from '../lib/toast';
-import { useMediaStore } from '../stores/media';
+import { useMediaStore, getCurrentSeason } from '../stores/media';
 import { useLoadingStore } from '../stores/loading';
 import { useProgressStore, type ContinueItem } from '../stores/progress';
 import type { PickerContext } from '../stores/player';
@@ -36,6 +36,14 @@ const nonNull = <T,>(arr: (T | null)[] | null | undefined) =>
 const trending = computed(() => nonNull(mediaStore.dashboard?.trending?.media));
 const season = computed(() => nonNull(mediaStore.dashboard?.season?.media));
 const popular = computed(() => nonNull(mediaStore.dashboard?.popular?.media));
+const browse = (query: { sort: string; season?: string | null; seasonYear?: number | null }) => ({
+    path: '/search',
+    query: {
+        sort: query.sort,
+        season: query.season ?? undefined,
+        year: query.seasonYear ?? undefined,
+    },
+});
 const continueById = computed(
     () => new Map(progress.continueItems.map((item) => [item.media.id, item]))
 );
@@ -97,9 +105,22 @@ async function play(item: ContinueItem) {
                 :continue-items="continueById"
                 @play="play"
             />
-            <MediaRow :title="$t('dashboard.trending')" :items="trending" />
-            <MediaRow :title="$t('dashboard.season')" :items="season" featured />
-            <MediaRow :title="$t('dashboard.popular')" :items="popular" />
+            <MediaRow
+                :title="$t('dashboard.trending')"
+                :items="trending"
+                :to="browse({ sort: 'TRENDING_DESC' })"
+            />
+            <MediaRow
+                :title="$t('dashboard.season')"
+                :items="season"
+                :to="browse({ sort: 'POPULARITY_DESC', ...getCurrentSeason() })"
+                featured
+            />
+            <MediaRow
+                :title="$t('dashboard.popular')"
+                :items="popular"
+                :to="browse({ sort: 'POPULARITY_DESC' })"
+            />
         </template>
     </div>
     <TorrentPickerDialog v-if="picker" v-model:open="pickerOpen" v-bind="picker" />

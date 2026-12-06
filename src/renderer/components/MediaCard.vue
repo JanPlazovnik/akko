@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, inject, watch } from 'vue';
-import { ArrowRight, Play, Star } from '@lucide/vue';
+import { ArrowRight, Star } from '@lucide/vue';
 import type { Media } from '@shared/graphql/queries';
 import { useMediaStore } from '../stores/media';
 import { useListStore } from '../stores/list';
@@ -14,17 +14,13 @@ import {
     seasonLabel,
     stripHtml,
 } from '../lib/media-labels';
-import type { ContinueItem } from '../stores/progress';
-import { t } from '../i18n';
 
 const isScrolling = inject<ReturnType<typeof ref<boolean>>>('rowScrolling', ref(false));
 
 const props = defineProps<{
     item: Media;
-    continueItem?: ContinueItem;
     label?: string;
 }>();
-const emit = defineEmits<{ play: [] }>();
 const mediaStore = useMediaStore();
 const list = useListStore();
 const accounts = useAccountsStore();
@@ -38,42 +34,6 @@ const coverImage = computed(() => props.item.coverImage?.large ?? null);
 const synopsis = computed(() => stripHtml(props.item.description));
 const meta = computed(() => mediaMeta(props.item));
 const accent = computed(() => accentStyle(props.item.coverImage?.color));
-
-const single = computed(() => props.item.format === 'MOVIE' || props.item.episodes === 1);
-const watched = computed(() => {
-    const record = props.continueItem?.record;
-    return record ? Math.min(1, record.position / record.duration) : null;
-});
-const continueLabel = computed(() => {
-    const item = props.continueItem;
-    if (!item) return null;
-    const left = item.record && Math.ceil((item.record.duration - item.record.position) / 60);
-    const episode = single.value ? null : t('mediaCard.episodeShort', { episode: item.episode });
-    return (
-        [episode, left && t('mediaCard.minutesLeft', { n: left })].filter(Boolean).join(' · ') ||
-        null
-    );
-});
-// Continue items only include airing shows with an episode out, so it's new unless already started
-const newEpisode = computed(
-    () =>
-        !!props.continueItem &&
-        !props.continueItem.record &&
-        (listEntry.value?.media ?? props.item).status === 'RELEASING'
-);
-const playLabel = computed(() => {
-    const item = props.continueItem;
-    if (!item) return t('common.viewShow');
-    if (single.value) return item.record ? t('common.resume') : t('common.watch');
-    const key = item.record ? 'mediaCard.resumeEpisode' : 'mediaCard.watchEpisode';
-    return t(key, { episode: item.episode });
-});
-
-function play() {
-    if (!props.continueItem) return navigate();
-    onLeave();
-    emit('play');
-}
 
 const hovered = ref(false);
 const pressing = ref(false);
@@ -202,11 +162,10 @@ function navigate() {
                     <div class="mt-3 flex items-center gap-2">
                         <button
                             class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-black transition hover:brightness-110"
-                            @click.stop="play()"
+                            @click.stop="navigate()"
                         >
-                            <Play v-if="continueItem" :size="12" fill="currentColor" />
-                            {{ playLabel }}
-                            <ArrowRight v-if="!continueItem" :size="12" />
+                            {{ $t('common.viewShow') }}
+                            <ArrowRight :size="12" />
                         </button>
                         <!-- Tags that don't fit wrap onto a hidden second line -->
                         <div class="flex h-6 min-w-0 flex-wrap gap-2 overflow-hidden">
@@ -243,23 +202,11 @@ function navigate() {
                     {{ item.averageScore }}
                 </span>
                 <span
-                    v-if="newEpisode"
-                    class="absolute top-2 right-2 rounded-md bg-accent px-1.5 py-0.5 text-[11px] font-semibold text-black"
+                    v-if="listEntry"
+                    class="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium"
                 >
-                    {{ $t('mediaCard.new') }}
+                    {{ listLabel(listEntry, episodeTotal) }}
                 </span>
-                <span
-                    v-if="continueLabel ?? listEntry"
-                    :class="[
-                        'absolute left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium',
-                        watched === null ? 'bottom-2' : 'bottom-3.5',
-                    ]"
-                >
-                    {{ continueLabel ?? listLabel(listEntry!, episodeTotal) }}
-                </span>
-                <div v-if="watched !== null" class="absolute inset-x-0 bottom-0 h-1 bg-white/20">
-                    <div class="h-full bg-accent" :style="{ width: `${watched * 100}%` }" />
-                </div>
             </div>
 
             <div class="mt-2.5 px-0.5">

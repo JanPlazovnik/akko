@@ -2,7 +2,6 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import {
-    Check,
     ChevronLeft,
     ChevronRight,
     Clapperboard,
@@ -257,6 +256,12 @@ function watchedFraction(ep: Episode): number | null {
     const record = progress.forEpisode(routeMediaId.value, ep.number);
     if (!record || record.finished) return null;
     return Math.min(1, record.position / record.duration);
+}
+
+function airLabel(ep: Episode) {
+    if (!ep.airDate) return isUnaired(ep) ? t('mediaInfo.notAired') : null;
+    const key = isUnaired(ep) ? 'mediaInfo.airs' : 'mediaInfo.aired';
+    return t(key, { date: formatAirDate(ep.airDate) });
 }
 
 // A rewatch keeps the episode watched, and shows its progress on top
@@ -599,9 +604,7 @@ const formatAirDate = (date: string) =>
                         </span>
                     </div>
 
-                    <div
-                        class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-5 gap-y-7"
-                    >
+                    <div class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
                         <template v-if="episodesLoading">
                             <div v-for="i in 8" :key="i" class="animate-pulse">
                                 <div class="aspect-video rounded-xl bg-raised" />
@@ -621,52 +624,55 @@ const formatAirDate = (date: string) =>
                         >
                             <div
                                 :class="[
-                                    'relative aspect-video overflow-hidden rounded-xl bg-raised ring-1 ring-white/5 transition group-enabled:group-hover:ring-accent/60',
+                                    'relative aspect-video transform-gpu overflow-hidden rounded-xl bg-black ring-1 ring-white/5 transition group-enabled:group-hover:ring-accent/60',
                                     isUnaired(ep) && 'opacity-40',
-                                    isWatched(ep) &&
-                                        'opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0',
                                 ]"
                             >
+                                <!-- Faded with a mask rather than a gradient on top, which lets the art show at the rounded corners -->
                                 <img
                                     v-if="ep.image"
                                     :src="ep.image"
-                                    class="absolute inset-0 size-full object-cover transition duration-300 group-enabled:group-hover:scale-105"
+                                    alt=""
+                                    :class="[
+                                        'absolute inset-0 size-full object-cover mask-[linear-gradient(to_top,transparent,black_70%)] transition duration-300 group-enabled:group-hover:scale-105',
+                                        isWatched(ep) &&
+                                            'opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0',
+                                    ]"
                                 />
                                 <img
                                     v-else-if="fallbackThumbnail"
                                     :src="fallbackThumbnail"
+                                    alt=""
                                     class="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-[2px]"
                                 />
-                                <div
-                                    class="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent"
-                                />
-                                <div
-                                    class="absolute inset-0 grid place-items-center bg-black/30 opacity-0 transition-opacity group-enabled:group-hover:opacity-100"
+                                <span
+                                    class="absolute top-3 left-3 grid size-8 place-items-center rounded-full bg-white text-black opacity-0 transition-opacity group-enabled:group-hover:opacity-100"
                                 >
-                                    <span
-                                        class="grid size-11 place-items-center rounded-full bg-white text-black"
+                                    <Play :size="14" fill="currentColor" class="ml-px" />
+                                </span>
+
+                                <div class="absolute inset-x-0 bottom-0 px-4 pb-3.5">
+                                    <p
+                                        class="flex justify-between gap-3 text-[11px] font-medium text-white/55 tabular-nums"
                                     >
-                                        <Play :size="18" fill="currentColor" />
-                                    </span>
+                                        <span>{{
+                                            $t('player.episode', { episode: ep.number })
+                                        }}</span>
+                                        <span v-if="ep.runtime">
+                                            {{ $t('mediaInfo.runtime', { n: ep.runtime }) }}
+                                        </span>
+                                    </p>
+                                    <p
+                                        :class="[
+                                            'mt-0.5 truncate text-[15px] font-semibold',
+                                            isWatched(ep) && 'text-white/60',
+                                        ]"
+                                    >
+                                        {{
+                                            ep.title || $t('player.episode', { episode: ep.number })
+                                        }}
+                                    </p>
                                 </div>
-                                <span
-                                    class="absolute bottom-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold"
-                                >
-                                    {{ $t('mediaCard.episodeShort', { episode: ep.number }) }}
-                                </span>
-                                <span
-                                    v-if="ep.runtime"
-                                    class="absolute right-2 bottom-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] text-white/80"
-                                >
-                                    {{ $t('mediaInfo.runtime', { n: ep.runtime }) }}
-                                </span>
-                                <span
-                                    v-if="isWatched(ep)"
-                                    class="absolute top-2 right-2 flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold"
-                                >
-                                    <Check :size="12" :stroke-width="3" />
-                                    {{ $t('mediaInfo.watched') }}
-                                </span>
                                 <div
                                     v-if="watchedFraction(ep) !== null"
                                     class="absolute inset-x-0 bottom-0 h-1 bg-white/20"
@@ -678,30 +684,16 @@ const formatAirDate = (date: string) =>
                                 </div>
                             </div>
                             <p
-                                :class="[
-                                    'mt-2.5 truncate text-sm font-medium',
-                                    isWatched(ep) && 'text-muted',
-                                ]"
-                            >
-                                {{ ep.title || $t('player.episode', { episode: ep.number }) }}
-                            </p>
-                            <p
                                 v-if="ep.overview"
-                                class="mt-1 line-clamp-2 text-xs leading-relaxed text-faint"
+                                class="mt-3 line-clamp-2 px-0.5 text-xs leading-relaxed text-faint"
                             >
                                 {{ ep.overview }}
                             </p>
-                            <p class="mt-1.5 text-[11px] text-faint">
-                                <template v-if="ep.airDate">
-                                    {{
-                                        $t(isUnaired(ep) ? 'mediaInfo.airs' : 'mediaInfo.aired', {
-                                            date: formatAirDate(ep.airDate),
-                                        })
-                                    }}
-                                </template>
-                                <template v-else-if="isUnaired(ep)">{{
-                                    $t('mediaInfo.notAired')
-                                }}</template>
+                            <p
+                                v-if="airLabel(ep)"
+                                class="mt-1.5 px-0.5 text-[11px] text-white/40 tabular-nums"
+                            >
+                                {{ airLabel(ep) }}
                             </p>
                         </button>
                     </div>

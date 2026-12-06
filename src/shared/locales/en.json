@@ -1,5 +1,6 @@
 {
     "common": {
+        "seeAll": "See all",
         "clear": "Clear",
         "close": "Close",
         "settings": "Settings",
@@ -236,6 +237,10 @@
         "remove": "Remove from list",
         "addToList": "Add to list"
     },
+    "continueCard": {
+        "nextEpisode": "Next episode",
+        "aired": "Aired {when}"
+    },
     "mediaCard": {
         "episodeShort": "EP {episode}",
         "minutesLeft": "{n}m left",
@@ -464,7 +469,6 @@
         "spoilers": "{n} spoiler | {n} spoilers",
         "episodes": "Episodes",
         "runtime": "{n}m",
-        "watched": "Watched",
         "airs": "Airs {date}",
         "aired": "Aired {date}",
         "notAired": "Not aired yet",

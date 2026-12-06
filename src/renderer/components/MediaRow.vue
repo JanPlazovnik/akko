@@ -2,7 +2,9 @@
 import { ref, provide, watch, onMounted, onUnmounted } from 'vue';
 import { vAutoAnimate } from '@formkit/auto-animate/vue';
 import { ChevronLeft, ChevronRight } from '@lucide/vue';
+import type { RouteLocationRaw } from 'vue-router';
 import MediaCard from './MediaCard.vue';
+import ContinueCard from './ContinueCard.vue';
 import FeaturedCard from './FeaturedCard.vue';
 import type { Media } from '@shared/graphql/queries';
 import type { ContinueItem } from '../stores/progress';
@@ -16,6 +18,7 @@ const { gutter = 'px-8', placeholders = 8 } = defineProps<{
     featured?: boolean;
     loading?: boolean;
     placeholders?: number;
+    to?: RouteLocationRaw;
 }>();
 const emit = defineEmits<{ play: [item: ContinueItem] }>();
 
@@ -103,7 +106,15 @@ function onClickCapture(e: MouseEvent) {
     <section v-else-if="items.length" class="pt-8">
         <div :class="['mb-3 flex items-center justify-between', gutter]">
             <h3 class="font-display text-xl font-semibold tracking-tight">{{ title }}</h3>
-            <div class="flex gap-1">
+            <div class="flex items-center gap-1">
+                <RouterLink
+                    v-if="to"
+                    :to="to"
+                    class="mr-2 flex items-center gap-0.5 text-sm text-muted transition-colors hover:text-white"
+                >
+                    {{ $t('common.seeAll') }}
+                    <ChevronRight :size="14" />
+                </RouterLink>
                 <button
                     v-for="dir in [-1, 1] as const"
                     :key="dir"
@@ -136,6 +147,19 @@ function onClickCapture(e: MouseEvent) {
                 <FeaturedCard v-for="item in items" :key="item.id" :item="item" />
             </div>
             <div
+                v-else-if="continueItems"
+                v-auto-animate
+                :class="['grid w-max grid-flow-col auto-cols-[288px] gap-4 pt-2 pb-2', gutter]"
+            >
+                <template v-for="item in items" :key="item.id">
+                    <ContinueCard
+                        v-if="continueItems.get(item.id)"
+                        :item="continueItems.get(item.id)!"
+                        @play="emit('play', continueItems.get(item.id)!)"
+                    />
+                </template>
+            </div>
+            <div
                 v-else
                 v-auto-animate
                 :class="['grid w-max grid-flow-col auto-cols-[168px] gap-4 pt-2 pb-2', gutter]"
@@ -144,9 +168,7 @@ function onClickCapture(e: MouseEvent) {
                     v-for="item in items"
                     :key="item.id"
                     :item="item"
-                    :continue-item="continueItems?.get(item.id)"
                     :label="labels?.get(item.id)"
-                    @play="emit('play', continueItems!.get(item.id)!)"
                 />
             </div>
         </div>
