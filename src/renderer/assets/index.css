@@ -25,6 +25,11 @@ body {
     @apply bg-canvas font-sans text-white antialiased;
 }
 
+/* Art is for looking at, not dragging out of the window */
+img {
+    -webkit-user-drag: none;
+}
+
 /* Unlayered so it wins over outline-none; menus, dialogs and text fields show focus their own way */
 :focus-visible:not(
     input,
