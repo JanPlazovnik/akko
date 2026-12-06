@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import {
     ChevronLeft,
+    ChevronRight,
     Loader2,
     Maximize,
     Minimize,
@@ -118,7 +119,20 @@ function onSliderPointer(event: PointerEvent) {
                         <ChevronLeft :size="24" />
                     </button>
                     <div class="mt-3 min-w-0 flex-1">
-                        <p class="truncate text-xs font-medium text-muted">{{ player.title }}</p>
+                        <RouterLink
+                            v-if="player.mediaId"
+                            :to="`/media/${player.mediaId}`"
+                            class="no-drag group/show flex w-fit max-w-full items-center gap-0.5 text-xs font-medium text-muted transition-colors hover:text-white"
+                        >
+                            <span class="truncate">{{ player.title }}</span>
+                            <ChevronRight
+                                :size="14"
+                                class="shrink-0 opacity-0 transition-opacity group-hover/show:opacity-100"
+                            />
+                        </RouterLink>
+                        <p v-else class="truncate text-xs font-medium text-muted">
+                            {{ player.title }}
+                        </p>
                         <h1 class="truncate font-display text-xl font-semibold">
                             <EpisodeLabel />
                         </h1>

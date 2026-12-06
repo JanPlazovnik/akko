@@ -102,6 +102,8 @@ export const usePlayerStore = defineStore('player', () => {
     );
 
     const title = computed(() => selection.value?.media.title ?? '');
+    // Test clips without a show use id 0, which has no page
+    const mediaId = computed(() => selection.value?.media.anilistId || null);
 
     const episodeNumber = computed(() => selection.value?.episode.number ?? null);
     const episodeTitle = computed(() => selection.value?.episode.title ?? null);
@@ -295,6 +297,7 @@ export const usePlayerStore = defineStore('player', () => {
         title,
         episodeNumber,
         episodeTitle,
+        mediaId,
         activity,
         tracks,
         audioTracks,
