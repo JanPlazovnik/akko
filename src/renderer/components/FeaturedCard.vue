@@ -168,7 +168,7 @@ onUnmounted(() => clearTimeout(hoverTimer));
         </div>
         <div
             :class="[
-                'absolute inset-x-0 bottom-0 px-3 pt-10 pb-3 transition-opacity duration-200',
+                'absolute bottom-0 left-0 w-[200px] px-3 pt-10 pb-3 transition-opacity duration-200',
                 expanded && 'opacity-0',
             ]"
         >
