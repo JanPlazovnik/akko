@@ -39,6 +39,7 @@ declare module 'webtorrent' {
         uploaded: number;
         peerPieces: { get(index: number): boolean };
         _cryptoHandshakeDone: boolean;
+        _onExtended(ext: number, buf: Uint8Array): void;
         downloadSpeed(): number;
         uploadSpeed(): number;
     }

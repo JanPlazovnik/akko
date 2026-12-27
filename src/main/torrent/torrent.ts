@@ -19,6 +19,7 @@ import { defaultDownloadPath } from '../paths';
 import { createLogger } from '../logger';
 import { DEFAULT_TRACKERS, DHT_BOOTSTRAP, probeTrackers } from './network';
 import { guardUtpConnect } from './utp';
+import { guardWires } from './wire';
 import { describeTorrent, watchTrackers, type TrackerLog } from './details';
 import type { EpisodeNumbers } from '../../shared/anizip/types';
 import { describeEpisode } from '../../shared/media/types';
@@ -233,6 +234,7 @@ function addTorrent(magnet: string): { torrent: Torrent; ready: Promise<void> } 
         path: downloadPath ?? defaultDownloadPath(),
         maxConns: maxConnections,
     });
+    guardWires(torrent);
     const ready = new Promise<void>((resolve, reject) => {
         torrent.once('error', reject);
         torrent.once('ready', () => {
